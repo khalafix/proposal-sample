@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wireframe — Dubai CarRental Compare</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --bg: #f0ede8;
+  --surface: #fff;
+  --surface2: #f7f5f2;
+  --ink: #1a1a1a;
+  --ink2: #5a5650;
+  --ink3: #9b9690;
+  --accent: #c8410a;
+  --accent2: #1a5cad;
+  --border: #ddd9d3;
+  --annot: #e8a020;
+  --annot-bg: rgba(232,160,32,0.1);
+  --shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+body {
+  font-family: 'Vazirmatn', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ──── TOP BAR ──── */
+.topbar {
+  background: var(--ink);
+  color: #fff;
+  padding: 0 24px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+.topbar-brand {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.topbar-brand span {
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+.screen-tabs {
+  display: flex;
+  gap: 2px;
+}
+.stab {
+  padding: 6px 16px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.7);
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.stab:hover { background: rgba(255,255,255,0.18); color: #fff; }
+.stab.active { background: var(--accent); color: #fff; font-weight: 700; }
+
+/* ──── MAIN LAYOUT ──── */
+.layout {
+  display: flex;
+  min-height: calc(100vh - 52px);
+}
+.sidebar {
+  width: 200px;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  padding: 20px 14px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  position: sticky;
+  top: 52px;
+  height: calc(100vh - 52px);
+}
+.sidebar-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-item {
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--ink2);
+  cursor: pointer;
+  margin-bottom: 2px;
+  border: 1px solid transparent;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.sidebar-item:hover { background: var(--surface2); }
+.sidebar-item.active {
+  background: rgba(200,65,10,0.08);
+  border-color: rgba(200,65,10,0.2);
+  color: var(--accent);
+  font-weight: 600;
+}
+.sidebar-sep {
+  height: 1px;
+  background: var(--border);
+  margin: 12px 0;
+}
+.sidebar-section {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--ink3);
+  text-transform: uppercase;
+  padding: 6px 10px 4px;
+}
+
+/* ──── CANVAS ──── */
+.canvas-wrap {
+  flex: 1;
+  padding: 32px 24px;
+  overflow-y: auto;
+}
+.screen { display: none; }
+.screen.active { display: block; }
+.screen-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.screen-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.screen-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.screen-desc {
+  font-size: 13px;
+  color: var(--ink3);
+  margin-bottom: 28px;
+}
+
+/* ──── MOCKUP FRAME ──── */
+.mockup-frame {
+  background: #e8e4df;
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+  margin-bottom: 32px;
+}
+.browser-bar {
+  background: #d4d0cb;
+  border-radius: 8px 8px 0 0;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1px;
+}
+.browser-dot { width: 10px; height: 10px; border-radius: 50%; }
+.bd-red { background: #ff5f57; }
+.bd-yellow { background: #febc2e; }
+.bd-green { background: #28c840; }
+.browser-url {
+  flex: 1;
+  background: #fff;
+  border-radius: 5px;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  color: var(--ink2);
+  margin: 0 8px;
+}
+.mockup-body {
+  background: #fff;
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
+  min-height: 500px;
+}
+
+/* ──── ANNOTATION SYSTEM ──── */
+.annotated {
+  position: relative;
+}
+.annot {
+  position: absolute;
+  background: var(--annot);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  box-shadow: 0 2px 6px rgba(232,160,32,0.5);
+  cursor: default;
+}
+.annot-list {
+  background: var(--annot-bg);
+  border: 1px solid rgba(232,160,32,0.3);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+.annot-list-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--annot);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.annot-item {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--ink2);
+  align-items: flex-start;
+}
+.annot-num {
+  background: var(--annot);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ──── UI COMPONENTS (inside mockups) ──── */
+.ui-navbar {
+  background: #fff;
+  border-bottom: 1px solid #e8e4df;
+  padding: 0 24px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ui-logo {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--accent);
+  letter-spacing: -0.5px;
+}
+.ui-logo span { color: var(--ink); }
+.ui-nav-links {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+.ui-nav-links li { font-size: 12px; color: var(--ink2); }
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 16px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'Vazirmatn', sans-serif;
+  cursor: default;
+  border: none;
+}
+.ui-btn-primary { background: var(--accent); color: #fff; }
+.ui-btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--border); }
+.ui-btn-blue { background: var(--accent2); color: #fff; }
+
+.ui-hero {
+  background: linear-gradient(135deg, #1a1a2e 0%, #2d2a4a 50%, #1a2a1a 100%);
+  padding: 48px 32px 40px;
+  position: relative;
+  overflow: hidden;
+}
+.ui-hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.ui-hero-tag {
+  display: inline-block;
+  background: rgba(200,65,10,0.2);
+  color: #ff9472;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 12px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(200,65,10,0.3);
+}
+.ui-hero h1 {
+  font-size: 26px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+.ui-hero h1 span { color: #ff9472; }
+.ui-hero p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 24px;
+}
+
+.search-box {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+.search-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 120px 100px;
+  gap: 10px;
+  align-items: end;
+}
+.search-field { }
+.search-field label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink3);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 5px;
+}
+.search-input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid #e0dcd7;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: 'Vazirmatn', sans-serif;
+  color: var(--ink);
+  background: #fafaf9;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.search-input-ico { color: var(--ink3); font-size: 14px; }
+.si-text { color: var(--ink2); }
+.trust-strip {
+  display: flex;
+  gap: 16px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #f0ede8;
+  flex-wrap: wrap;
+}
+.trust-item {
+  font-size: 11px;
+  color: var(--ink3);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.trust-item strong { color: var(--ink2); }
+
+/* results page */
+.results-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 0;
+  min-height: 500px;
+}
+.filter-panel {
+  background: #fafaf9;
+  border-left: 1px solid #e8e4df;
+  padding: 16px;
+}
+.filter-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.filter-section {
+  margin-bottom: 16px;
+}
+.filter-section-title {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.filter-option {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 0;
+  font-size: 12px;
+  color: var(--ink2);
+}
+.filter-checkbox {
+  width: 14px; height: 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 3px;
+  flex-shrink: 0;
+  background: #fff;
+}
+.filter-checkbox.checked {
+  background: var(--accent2);
+  border-color: var(--accent2);
+}
+.price-range {
+  background: #e8e4df;
+  border-radius: 6px;
+  height: 4px;
+  margin: 8px 0;
+  position: relative;
+}
+.price-range-fill {
+  position: absolute;
+  right: 20%; left: 10%;
+  height: 100%;
+  background: var(--accent2);
+  border-radius: 6px;
+}
+
+.results-panel {
+  padding: 16px 20px;
+}
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.results-count { font-size: 13px; color: var(--ink2); }
+.results-count strong { color: var(--ink); font-weight: 700; }
+.sort-select {
+  font-size: 12px;
+  color: var(--ink2);
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.car-card {
+  background: #fff;
+  border: 1.5px solid #e8e4df;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  display: grid;
+  grid-template-columns: 100px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  transition: border-color 0.15s;
+}
+.car-card.featured { border-color: var(--accent2); }
+.car-img-placeholder {
+  width: 100px; height: 64px;
+  background: linear-gradient(135deg, #e8f0fe, #f0e8fe);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+}
+.car-name { font-size: 14px; font-weight: 700; color: var(--ink); }
+.car-company { font-size: 11px; color: var(--ink3); margin-top: 2px; }
+.car-features {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.car-feat {
+  font-size: 10px;
+  color: var(--ink3);
+  background: #f7f5f2;
+  padding: 2px 8px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.car-price-box { text-align: left; }
+.car-price { font-size: 22px; font-weight: 900; color: var(--ink); }
+.car-price-per { font-size: 10px; color: var(--ink3); }
+.car-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--ink2);
+  margin-bottom: 8px;
+}
+.stars { color: #f59e0b; font-size: 11px; }
+.badge-featured {
+  font-size: 9px;
+  font-weight: 700;
+  background: rgba(26,92,173,0.1);
+  color: var(--accent2);
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  display: inline-block;
+}
+
+/* detail page */
+.detail-hero {
+  background: linear-gradient(135deg, #f0ede8, #e8e4df);
+  padding: 24px 28px;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 24px;
+}
+.detail-img {
+  background: linear-gradient(135deg, #dde8fe, #f0defe);
+  border-radius: 12px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 72px;
+}
+.detail-info h2 { font-size: 22px; font-weight: 900; color: var(--ink); }
+.detail-info p { font-size: 13px; color: var(--ink2); margin-top: 4px; }
+.detail-specs {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.spec-item {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  text-align: center;
+  min-width: 60px;
+}
+.spec-val { font-size: 14px; font-weight: 700; color: var(--ink); }
+.spec-key { font-size: 10px; color: var(--ink3); }
+.booking-box {
+  background: #fff;
+  border: 1.5px solid #e8e4df;
+  border-radius: 14px;
+  padding: 20px;
+}
+.booking-price { font-size: 28px; font-weight: 900; color: var(--ink); }
+.booking-price span { font-size: 13px; color: var(--ink3); font-weight: 400; }
+.booking-breakdown {
+  margin: 12px 0;
+  font-size: 12px;
+  color: var(--ink2);
+}
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+.breakdown-row.total {
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+  padding-top: 6px;
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+/* mobile frame */
+.mobile-frame {
+  width: 320px;
+  background: #1a1a1a;
+  border-radius: 40px;
+  padding: 14px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  margin: 0 auto;
+}
+.mobile-screen {
+  background: #fff;
+  border-radius: 28px;
+  overflow: hidden;
+  min-height: 580px;
+}
+.mobile-notch {
+  height: 30px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.notch-bar {
+  width: 80px; height: 5px;
+  background: #1a1a1a;
+  border-radius: 3px;
+}
+.mobile-ui-nav {
+  padding: 0 16px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #f0ede8;
+}
+.mobile-logo { font-size: 14px; font-weight: 900; color: var(--accent); }
+.mobile-hero {
+  background: linear-gradient(135deg, #1a1a2e, #2d2a4a);
+  padding: 24px 16px 20px;
+}
+.mobile-hero h2 {
+  font-size: 18px;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 6px;
+}
+.mobile-hero p { font-size: 11px; color: rgba(255,255,255,0.55); margin-bottom: 16px; }
+.mobile-search-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px;
+}
+.mobile-field {
+  border: 1.5px solid #e8e4df;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  font-size: 11px;
+  color: var(--ink2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mobile-btn {
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: 'Vazirmatn', sans-serif;
+  text-align: center;
+}
+.mobile-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  padding: 14px 16px 8px;
+}
+.mobile-car-list { padding: 0 12px; }
+.mobile-car-item {
+  background: #fafaf9;
+  border: 1px solid #e8e4df;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.mobile-car-img {
+  width: 52px; height: 36px;
+  background: linear-gradient(135deg, #e8f0fe, #f0defe);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.mobile-car-name { font-size: 12px; font-weight: 700; color: var(--ink); }
+.mobile-car-co { font-size: 10px; color: var(--ink3); }
+.mobile-car-price { font-size: 14px; font-weight: 800; color: var(--ink); margin-right: auto; }
+
+/* company dashboard */
+.dash-layout {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  min-height: 500px;
+}
+.dash-sidebar {
+  background: #1e2a3a;
+  padding: 20px 12px;
+}
+.dash-logo { font-size: 13px; font-weight: 800; color: #fff; margin-bottom: 20px; padding: 0 8px; }
+.dash-nav-item {
+  padding: 8px 12px;
+  border-radius: 7px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: default;
+}
+.dash-nav-item.active {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  font-weight: 600;
+}
+.dash-content { padding: 20px; background: #f7f9fc; }
+.dash-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+.kpi-card {
+  background: #fff;
+  border: 1px solid #e4eaf0;
+  border-radius: 10px;
+  padding: 14px;
+}
+.kpi-val { font-size: 20px; font-weight: 800; color: var(--ink); }
+.kpi-label { font-size: 10px; color: var(--ink3); margin-top: 2px; }
+.kpi-change { font-size: 10px; color: #16a34a; font-weight: 600; margin-top: 4px; }
+.kpi-change.down { color: #dc2626; }
+.chart-placeholder {
+  background: #fff;
+  border: 1px solid #e4eaf0;
+  border-radius: 10px;
+  padding: 14px;
+  height: 140px;
+  display: flex;
+  flex-direction: column;
+}
+.chart-title { font-size: 11px; font-weight: 700; color: var(--ink2); margin-bottom: 10px; }
+.chart-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  flex: 1;
+  padding: 0 4px;
+}
+.chart-bar {
+  flex: 1;
+  background: linear-gradient(180deg, var(--accent2), #60a5fa);
+  border-radius: 3px 3px 0 0;
+  opacity: 0.7;
+}
+
+/* ──── COMPONENT DOCS ──── */
+.comp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.comp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+.comp-name {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 12px;
+}
+
+/* ──── MISC ──── */
+.redline {
+  border: 1.5px dashed rgba(200,65,10,0.4);
+  border-radius: 4px;
+  position: relative;
+}
+.redline-label {
+  position: absolute;
+  top: -10px;
+  right: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+}
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 16px;
+}
+.section-divider span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink3);
+  white-space: nowrap;
+}
+.section-divider::before, .section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">🚗 CarRental Dubai <span>WIREFRAME</span></div>
+  <div class="screen-tabs">
+    <button class="stab active" onclick="showScreen('home')">🏠 صفحه اصلی</button>
+    <button class="stab" onclick="showScreen('results')">🔍 نتایج جستجو</button>
+    <button class="stab" onclick="showScreen('detail')">🚗 جزئیات خودرو</button>
+    <button class="stab" onclick="showScreen('mobile')">📱 موبایل</button>
+    <button class="stab" onclick="showScreen('dashboard')">📊 داشبورد شرکت</button>
+    <button class="stab" onclick="showScreen('components')">🧩 کامپوننت‌ها</button>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">صفحات</div>
+    <div class="sidebar-item active" onclick="showScreen('home'); setSidebar(this)">🏠 صفحه اصلی</div>
+    <div class="sidebar-item" onclick="showScreen('results'); setSidebar(this)">🔍 صفحه نتایج</div>
+    <div class="sidebar-item" onclick="showScreen('detail'); setSidebar(this)">🚗 جزئیات خودرو</div>
+    <div class="sidebar-item" onclick="showScreen('mobile'); setSidebar(this)">📱 نسخه موبایل</div>
+    <div class="sidebar-item" onclick="showScreen('dashboard'); setSidebar(this)">📊 داشبورد B2B</div>
+    <div class="sidebar-item" onclick="showScreen('components'); setSidebar(this)">🧩 Design System</div>
+    <div class="sidebar-sep"></div>
+    <div class="sidebar-section">یادداشت‌ها</div>
+    <div style="font-size:11px; color:var(--ink3); padding:8px 10px; line-height:1.6">
+      همه اعداد و متون نمونه هستند. زرد = annotation فنی
+    </div>
+  </aside>
+
+  <div class="canvas-wrap">
+
+    <!-- ════════════ HOME ════════════ -->
+    <div id="screen-home" class="screen active">
+      <div class="screen-label">صفحه ۱ / ۶ — HOMEPAGE</div>
+      <div class="screen-title">صفحه اصلی — جستجو</div>
+      <div class="screen-desc">اولین چیزی که کاربر می‌بیند. تمرکز کامل روی جعبه جستجو.</div>
+
+      <div class="annot-list">
+        <div class="annot-list-title">📌 یادداشت‌های طراحی</div>
+        <div class="annot-item"><div class="annot-num">1</div>Sticky navbar با جستجوی compact در scroll</div>
+        <div class="annot-item"><div class="annot-num">2</div>Search box: Location picker با Google Places Autocomplete</div>
+        <div class="annot-item"><div class="annot-num">3</div>تاریخ‌ها: Date picker فارسی/میلادی (Jalali support)</div>
+        <div class="annot-item"><div class="annot-num">4</div>Trust strip: تعداد خودرو و شرکت‌ها live از DB</div>
+        <div class="annot-item"><div class="annot-num">5</div>Hero background: animated gradient یا تصویر دبی با overlay</div>
+      </div>
+
+      <div class="mockup-frame annotated">
+        <div class="browser-bar">
+          <div class="browser-dot bd-red"></div>
+          <div class="browser-dot bd-yellow"></div>
+          <div class="browser-dot bd-green"></div>
+          <div class="browser-url">https://carsearch.ae</div>
+        </div>
+        <div class="mockup-body">
+          <!-- Navbar -->
+          <div class="ui-navbar annotated">
+            <div class="annot" style="top:-10px; right:40px">1</div>
+            <div style="display:flex; align-items:center; gap:24px">
+              <div class="ui-logo">car<span>search</span>.ae</div>
+              <ul class="ui-nav-links">
+                <li>خودروها</li>
+                <li>شرکت‌ها</li>
+                <li>راهنما</li>
+              </ul>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center">
+              <span style="font-size:12px; color:var(--ink3)">EN | عربي | فارسی</span>
+              <div class="ui-btn ui-btn-outline">ورود شرکت‌ها</div>
+            </div>
+          </div>
+
+          <!-- Hero -->
+          <div class="ui-hero annotated">
+            <div class="annot" style="top:12px; left:12px">5</div>
+            <div class="ui-hero-tag">🇦🇪 دبی · ۲۰۰+ شرکت اجاره</div>
+            <h1>بهترین قیمت اجاره<br>خودرو در <span>دبی</span></h1>
+            <p>در کمتر از ۳۰ ثانیه قیمت همه شرکت‌ها را مقایسه کنید</p>
+
+            <div class="search-box annotated">
+              <div class="annot" style="top:-10px; right:12px">2</div>
+              <div class="search-row">
+                <div class="search-field">
+                  <label>📍 محل تحویل</label>
+                  <div class="search-input">
+                    <span class="search-input-ico">🔍</span>
+                    <span class="si-text">فرودگاه دبی (DXB)</span>
+                  </div>
+                </div>
+                <div class="search-field annotated">
+                  <div class="annot" style="top:-10px; right:8px">3</div>
+                  <label>📅 تاریخ تحویل</label>
+                  <div class="search-input"><span class="si-text">۱۵ اردیبهشت ۱۴۰۴</span></div>
+                </div>
+                <div class="search-field">
+                  <label>📅 تاریخ برگشت</label>
+                  <div class="search-input"><span class="si-text">۲۲ اردیبهشت</span></div>
+                </div>
+                <div class="search-field">
+                  <label>&nbsp;</label>
+                  <div class="ui-btn ui-btn-primary" style="width:100%; justify-content:center; padding:10px">🔍 جستجو</div>
+                </div>
+              </div>
+              <div class="trust-strip annotated">
+                <div class="annot" style="top:-10px; right:8px">4</div>
+                <div class="trust-item">✅ <strong>۲۳۴</strong> خودرو موجود</div>
+                <div class="trust-item">🏢 <strong>۴۷</strong> شرکت</div>
+                <div class="trust-item">💰 بدون کارمزد پنهان</div>
+                <div class="trust-item">⚡ قیمت‌های لحظه‌ای</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Popular categories -->
+          <div style="padding: 24px 28px">
+            <div style="font-size:15px; font-weight:700; color:var(--ink); margin-bottom:14px">دسته‌بندی محبوب</div>
+            <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:10px">
+              <div style="background:#f7f5f2; border:1px solid #e8e4df; border-radius:10px; padding:14px; text-align:center; cursor:default">
+                <div style="font-size:24px">🚙</div>
+                <div style="font-size:11px; font-weight:600; color:var(--ink2); margin-top:6px">اقتصادی</div>
+                <div style="font-size:10px; color:var(--ink3)">از AED 89/روز</div>
+              </div>
+              <div style="background:#f7f5f2; border:1px solid #e8e4df; border-radius:10px; padding:14px; text-align:center">
+                <div style="font-size:24px">🚗</div>
+                <div style="font-size:11px; font-weight:600; color:var(--ink2); margin-top:6px">سدان</div>
+                <div style="font-size:10px; color:var(--ink3)">از AED 120/روز</div>
+              </div>
+              <div style="background:#f7f5f2; border:1px solid #e8e4df; border-radius:10px; padding:14px; text-align:center">
+                <div style="font-size:24px">🚕</div>
+                <div style="font-size:11px; font-weight:600; color:var(--ink2); margin-top:6px">SUV</div>
+                <div style="font-size:10px; color:var(--ink3)">از AED 200/روز</div>
+              </div>
+              <div style="background:#f7f5f2; border:1px solid #e8e4df; border-radius:10px; padding:14px; text-align:center">
+                <div style="font-size:24px">🏎️</div>
+                <div style="font-size:11px; font-weight:600; color:var(--ink2); margin-top:6px">لوکس</div>
+                <div style="font-size:10px; color:var(--ink3)">از AED 450/روز</div>
+              </div>
+              <div style="background:#f7f5f2; border:1px solid #e8e4df; border-radius:10px; padding:14px; text-align:center">
+                <div style="font-size:24px">🚐</div>
+                <div style="font-size:11px; font-weight:600; color:var(--ink2); margin-top:6px">ون/مینی‌باس</div>
+                <div style="font-size:10px; color:var(--ink3)">از AED 280/روز</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trust logos -->
+          <div style="padding: 0 28px 24px">
+            <div style="font-size:11px; color:var(--ink3); text-align:center; margin-bottom:12px">شرکت‌های رسمی عضو</div>
+            <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap">
+              <div style="background:#f0ede8; border-radius:6px; padding:6px 16px; font-size:11px; color:var(--ink3); font-weight:700">HERTZ</div>
+              <div style="background:#f0ede8; border-radius:6px; padding:6px 16px; font-size:11px; color:var(--ink3); font-weight:700">AVIS</div>
+              <div style="background:#f0ede8; border-radius:6px; padding:6px 16px; font-size:11px; color:var(--ink3); font-weight:700">BUDGET</div>
+              <div style="background:#f0ede8; border-radius:6px; padding:6px 16px; font-size:11px; color:var(--ink3); font-weight:700">SIXT</div>
+              <div style="background:#f0ede8; border-radius:6px; padding:6px 16px; font-size:11px; color:var(--ink3); font-weight:700">EUROPCAR</div>
+              <div style="background:#f0ede8; border-radius:6px; padding:6px 16px; font-size:11px; color:var(--ink3); font-weight:700">+42 دیگر</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════ RESULTS ════════════ -->
+    <div id="screen-results" class="screen">
+      <div class="screen-label">صفحه ۲ / ۶ — SEARCH RESULTS</div>
+      <div class="screen-title">صفحه نتایج و مقایسه</div>
+      <div class="screen-desc">قلب پلتفرم — کاربر اینجا تصمیم می‌گیرد</div>
+
+      <div class="annot-list">
+        <div class="annot-list-title">📌 یادداشت‌های طراحی</div>
+        <div class="annot-item"><div class="annot-num">1</div>Sort: ارزان‌ترین، بالاترین امتیاز، نزدیک‌ترین</div>
+        <div class="annot-item"><div class="annot-num">2</div>فیلترها: قیمت، نوع خودرو، ناقل خودکار/دستی، مکان تحویل، ستاره شرکت</div>
+        <div class="annot-item"><div class="annot-num">3</div>کارت "Featured": شرکت‌های پرداخت‌کننده اشتراک با border آبی</div>
+        <div class="annot-item"><div class="annot-num">4</div>دکمه "رزرو": Redirect با UTM tracking به سایت شرکت</div>
+        <div class="annot-item"><div class="annot-num">5</div>قیمت‌ها با timestamp "آخرین بروزرسانی ۸ دقیقه پیش"</div>
+      </div>
+
+      <div class="mockup-frame">
+        <div class="browser-bar">
+          <div class="browser-dot bd-red"></div>
+          <div class="browser-dot bd-yellow"></div>
+          <div class="browser-dot bd-green"></div>
+          <div class="browser-url">https://carsearch.ae/search?loc=DXB&from=2025-05-15&to=2025-05-22&type=all</div>
+        </div>
+        <div class="mockup-body">
+          <!-- mini search bar -->
+          <div style="background:#fff; border-bottom:1px solid #e8e4df; padding:10px 20px; display:flex; gap:10px; align-items:center">
+            <div style="background:#f7f5f2; border:1px solid #e8e4df; border-radius:7px; padding:6px 12px; font-size:12px; color:var(--ink2)">📍 فرودگاه دبی</div>
+            <div style="background:#f7f5f2; border:1px solid #e8e4df; border-radius:7px; padding:6px 12px; font-size:12px; color:var(--ink2)">📅 ۱۵–۲۲ اردیبهشت (۷ روز)</div>
+            <div class="ui-btn ui-btn-outline" style="font-size:11px; padding:5px 12px">✏️ تغییر</div>
+          </div>
+
+          <div class="results-layout">
+            <!-- Filter panel -->
+            <div class="filter-panel annotated">
+              <div class="annot" style="top:8px; left:8px">2</div>
+              <div class="filter-title">فیلترها</div>
+
+              <div class="filter-section">
+                <div class="filter-section-title">قیمت روزانه (AED)</div>
+                <div class="price-range"><div class="price-range-fill"></div></div>
+                <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--ink3)">
+                  <span>AED 80</span><span>AED 600</span>
+                </div>
+              </div>
+
+              <div class="filter-section">
+                <div class="filter-section-title">نوع خودرو</div>
+                <div class="filter-option"><div class="filter-checkbox checked"></div>همه</div>
+                <div class="filter-option"><div class="filter-checkbox checked"></div>اقتصادی</div>
+                <div class="filter-option"><div class="filter-checkbox"></div>سدان</div>
+                <div class="filter-option"><div class="filter-checkbox"></div>SUV</div>
+                <div class="filter-option"><div class="filter-checkbox"></div>لوکس</div>
+              </div>
+
+              <div class="filter-section">
+                <div class="filter-section-title">گیربکس</div>
+                <div class="filter-option"><div class="filter-checkbox checked"></div>اتوماتیک</div>
+                <div class="filter-option"><div class="filter-checkbox"></div>دستی</div>
+              </div>
+
+              <div class="filter-section">
+                <div class="filter-section-title">شرکت‌های معروف</div>
+                <div class="filter-option"><div class="filter-checkbox checked"></div>Hertz</div>
+                <div class="filter-option"><div class="filter-checkbox checked"></div>Avis</div>
+                <div class="filter-option"><div class="filter-checkbox"></div>Budget</div>
+                <div class="filter-option"><div class="filter-checkbox"></div>Sixt</div>
+              </div>
+            </div>
+
+            <!-- Results -->
+            <div class="results-panel">
+              <div class="results-header annotated">
+                <div class="annot" style="top:-8px; right:8px">1</div>
+                <div class="results-count"><strong>۴۷ خودرو</strong> یافت شد</div>
+                <div style="display:flex; gap:8px; align-items:center">
+                  <span style="font-size:11px; color:var(--ink3)">مرتب بر اساس:</span>
+                  <div class="sort-select">ارزان‌ترین ▾</div>
+                </div>
+              </div>
+
+              <!-- Featured card -->
+              <div class="car-card featured annotated">
+                <div class="annot" style="top:-8px; right:50px">3</div>
+                <div class="car-img-placeholder">🚗</div>
+                <div>
+                  <div class="badge-featured">⭐ نمایش ویژه</div>
+                  <div class="car-name">Toyota Camry 2024</div>
+                  <div class="car-company">🏢 Budget UAE — فرودگاه دبی</div>
+                  <div class="car-features">
+                    <div class="car-feat">⚙️ اتوماتیک</div>
+                    <div class="car-feat">❄️ AC</div>
+                    <div class="car-feat">👥 5 نفر</div>
+                    <div class="car-feat">🛞 4WD</div>
+                  </div>
+                  <div class="car-rating"><span class="stars">★★★★☆</span> ۴.۲ (۸۹ نظر)</div>
+                </div>
+                <div class="car-price-box">
+                  <div style="font-size:10px; color:var(--ink3); margin-bottom:4px">۷ روز</div>
+                  <div class="car-price">AED 840</div>
+                  <div class="car-price-per">AED 120 / روز</div>
+                  <div style="margin-top:10px">
+                    <div class="ui-btn ui-btn-blue" style="font-size:12px; padding:8px 16px; width:100%; justify-content:center" annotated>رزرو کنید ↗</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="car-card annotated">
+                <div class="annot" style="top:-8px; right:50px">5</div>
+                <div class="car-img-placeholder">🚙</div>
+                <div>
+                  <div class="car-name">Hyundai Accent 2024</div>
+                  <div class="car-company">🏢 Europcar — Business Bay</div>
+                  <div class="car-features">
+                    <div class="car-feat">⚙️ اتوماتیک</div>
+                    <div class="car-feat">❄️ AC</div>
+                    <div class="car-feat">👥 5 نفر</div>
+                  </div>
+                  <div class="car-rating"><span class="stars">★★★★★</span> ۴.۷ (۲۱۳ نظر)</div>
+                  <div style="font-size:10px; color:var(--ink3); margin-top:3px">🕒 آخرین بروزرسانی: ۸ دقیقه پیش</div>
+                </div>
+                <div class="car-price-box">
+                  <div style="font-size:10px; color:var(--ink3); margin-bottom:4px">۷ روز</div>
+                  <div class="car-price">AED 623</div>
+                  <div class="car-price-per">AED 89 / روز</div>
+                  <div style="margin-top:10px">
+                    <div class="ui-btn ui-btn-primary" style="font-size:12px; padding:8px 16px; width:100%; justify-content:center">رزرو ↗</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="car-card">
+                <div class="car-img-placeholder">🚕</div>
+                <div>
+                  <div class="car-name">Kia Sportage 2024</div>
+                  <div class="car-company">🏢 Hertz Dubai — Marina</div>
+                  <div class="car-features">
+                    <div class="car-feat">⚙️ اتوماتیک</div>
+                    <div class="car-feat">❄️ AC</div>
+                    <div class="car-feat">👥 5 نفر</div>
+                    <div class="car-feat">🛞 AWD</div>
+                  </div>
+                  <div class="car-rating"><span class="stars">★★★★☆</span> ۴.۰ (۴۵ نظر)</div>
+                </div>
+                <div class="car-price-box">
+                  <div style="font-size:10px; color:var(--ink3); margin-bottom:4px">۷ روز</div>
+                  <div class="car-price">AED 1,050</div>
+                  <div class="car-price-per">AED 150 / روز</div>
+                  <div style="margin-top:10px">
+                    <div class="ui-btn ui-btn-primary" style="font-size:12px; padding:8px 16px; width:100%; justify-content:center">رزرو ↗</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════ DETAIL ════════════ -->
+    <div id="screen-detail" class="screen">
+      <div class="screen-label">صفحه ۳ / ۶ — CAR DETAIL</div>
+      <div class="screen-title">صفحه جزئیات خودرو</div>
+      <div class="screen-desc">اطلاعات کامل + فرم رزرو + نظرات</div>
+
+      <div class="annot-list">
+        <div class="annot-list-title">📌 یادداشت‌های طراحی</div>
+        <div class="annot-item"><div class="annot-num">1</div>Booking box: Sticky در desktop، bottom sheet در موبایل</div>
+        <div class="annot-item"><div class="annot-num">2</div>تصاویر خودرو: Carousel از S3 یا placeholder</div>
+        <div class="annot-item"><div class="annot-num">3</div>محاسبه قیمت: روزها × قیمت + بیمه + VAT 5% = جمع کل</div>
+        <div class="annot-item"><div class="annot-num">4</div>نظرات: صرفاً نمایش — لینک به صفحه شرکت</div>
+      </div>
+
+      <div class="mockup-frame">
+        <div class="browser-bar">
+          <div class="browser-dot bd-red"></div>
+          <div class="browser-dot bd-yellow"></div>
+          <div class="browser-dot bd-green"></div>
+          <div class="browser-url">https://carsearch.ae/car/toyota-camry-2024-budget-uae</div>
+        </div>
+        <div class="mockup-body">
+          <div class="ui-navbar">
+            <div style="display:flex; align-items:center; gap:24px">
+              <div class="ui-logo">car<span>search</span>.ae</div>
+              <div style="font-size:11px; color:var(--ink3)">نتایج ← Toyota Camry 2024</div>
+            </div>
+          </div>
+
+          <div class="detail-hero annotated">
+            <div class="annot" style="top:12px; right:12px">2</div>
+            <div>
+              <div class="detail-img">🚗</div>
+              <div class="detail-info">
+                <h2>Toyota Camry 2024</h2>
+                <p>🏢 Budget UAE · فرودگاه بین‌المللی دبی (DXB)</p>
+                <div class="car-rating" style="margin-top:8px">
+                  <span class="stars" style="font-size:14px">★★★★☆</span>
+                  <span style="font-size:13px; color:var(--ink2)">۴.۲ از ۵ (۸۹ نظر)</span>
+                </div>
+                <div class="detail-specs">
+                  <div class="spec-item"><div class="spec-val">5</div><div class="spec-key">نفر</div></div>
+                  <div class="spec-item"><div class="spec-val">⚙️</div><div class="spec-key">اتوماتیک</div></div>
+                  <div class="spec-item"><div class="spec-val">2.5L</div><div class="spec-key">موتور</div></div>
+                  <div class="spec-item"><div class="spec-val">❄️</div><div class="spec-key">AC</div></div>
+                  <div class="spec-item"><div class="spec-val">🛞</div><div class="spec-key">4WD</div></div>
+                  <div class="spec-item"><div class="spec-val">🎵</div><div class="spec-key">Bluetooth</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="booking-box annotated">
+              <div class="annot" style="top:-10px; left:10px">1</div>
+              <div class="booking-price">AED 120 <span>/ روز</span></div>
+              <div class="booking-breakdown">
+                <div class="breakdown-row"><span>AED 120 × ۷ روز</span><span>AED 840</span></div>
+                <div class="breakdown-row annotated">
+                  <div class="annot" style="top:-5px; left:50px">3</div>
+                  <span>بیمه پایه</span><span>AED 35</span>
+                </div>
+                <div class="breakdown-row"><span>VAT (5%)</span><span>AED 43.75</span></div>
+                <div class="breakdown-row total"><span>جمع کل</span><span>AED 918.75</span></div>
+              </div>
+              <div style="font-size:11px; color:var(--ink3); margin-bottom:12px; background:#f7f5f2; border-radius:6px; padding:8px 10px">
+                🕒 ۱۵–۲۲ اردیبهشت · فرودگاه دبی
+              </div>
+              <div class="ui-btn ui-btn-primary" style="width:100%; justify-content:center; padding:12px; font-size:14px">🔗 رزرو در سایت Budget</div>
+              <div style="font-size:10px; color:var(--ink3); text-align:center; margin-top:8px">شما به سایت رسمی Budget منتقل می‌شوید</div>
+            </div>
+          </div>
+
+          <!-- Reviews section -->
+          <div style="padding:20px 28px" annotated>
+            <div class="annot" style="top:12px; right:20px">4</div>
+            <div style="font-size:14px; font-weight:700; color:var(--ink); margin-bottom:14px">نظرات کاربران (۸۹)</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
+              <div style="background:#f7f5f2; border-radius:10px; padding:14px">
+                <div style="display:flex; justify-content:space-between; margin-bottom:6px">
+                  <span style="font-size:12px; font-weight:600">Ahmad K.</span>
+                  <span class="stars">★★★★★</span>
+                </div>
+                <p style="font-size:12px; color:var(--ink2)">خودرو تمیز و در وقت مقرر. توصیه می‌کنم.</p>
+              </div>
+              <div style="background:#f7f5f2; border-radius:10px; padding:14px">
+                <div style="display:flex; justify-content:space-between; margin-bottom:6px">
+                  <span style="font-size:12px; font-weight:600">Sarah M.</span>
+                  <span class="stars">★★★★☆</span>
+                </div>
+                <p style="font-size:12px; color:var(--ink2)">قیمت مناسب، خدمات فرودگاه خیلی سریع بود.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════ MOBILE ════════════ -->
+    <div id="screen-mobile" class="screen">
+      <div class="screen-label">صفحه ۴ / ۶ — MOBILE VIEW</div>
+      <div class="screen-title">نسخه موبایل (PWA)</div>
+      <div class="screen-desc">طراحی mobile-first — بیش از ۷۰٪ کاربران از موبایل جستجو می‌کنند</div>
+
+      <div class="annot-list">
+        <div class="annot-list-title">📌 یادداشت‌های موبایل</div>
+        <div class="annot-item"><div class="annot-num">1</div>Bottom Navigation Bar برای صفحات اصلی</div>
+        <div class="annot-item"><div class="annot-num">2</div>Search form: Full screen modal</div>
+        <div class="annot-item"><div class="annot-num">3</div>Cards: Swipeable horizontal یا vertical list</div>
+        <div class="annot-item"><div class="annot-num">4</div>Font-size حداقل ۱۲px — دسترس‌پذیری مهم</div>
+      </div>
+
+      <div style="display:flex; gap:32px; justify-content:center; flex-wrap:wrap">
+        <div>
+          <div style="text-align:center; font-size:11px; color:var(--ink3); margin-bottom:12px; font-weight:600">صفحه اصلی</div>
+          <div class="mobile-frame">
+            <div class="mobile-screen">
+              <div class="mobile-notch"><div class="notch-bar"></div></div>
+              <div class="mobile-ui-nav">
+                <div class="mobile-logo">carsearch.ae</div>
+                <div style="font-size:11px; color:var(--ink3)">EN | فا</div>
+              </div>
+              <div class="mobile-hero">
+                <h2>بهترین قیمت<br>اجاره خودرو دبی</h2>
+                <p>مقایسه ۲۰۰+ شرکت در ثانیه‌ها</p>
+                <div class="mobile-search-box">
+                  <div class="mobile-field">📍 فرودگاه دبی (DXB)</div>
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px">
+                    <div class="mobile-field">📅 ۱۵ اردیبهشت</div>
+                    <div class="mobile-field">📅 ۲۲ اردیبهشت</div>
+                  </div>
+                  <div class="mobile-btn">🔍 جستجو</div>
+                </div>
+              </div>
+              <div class="mobile-section-title">دسته‌بندی‌ها</div>
+              <div style="display:flex; gap:8px; padding:0 16px 14px; overflow-x:auto">
+                <div style="background:#f0ede8; border-radius:8px; padding:10px 14px; white-space:nowrap; font-size:11px; color:var(--ink2); font-weight:600">🚙 اقتصادی</div>
+                <div style="background:#f0ede8; border-radius:8px; padding:10px 14px; white-space:nowrap; font-size:11px; color:var(--ink2); font-weight:600">🚗 سدان</div>
+                <div style="background:#f0ede8; border-radius:8px; padding:10px 14px; white-space:nowrap; font-size:11px; color:var(--ink2); font-weight:600">🚕 SUV</div>
+                <div style="background:#f0ede8; border-radius:8px; padding:10px 14px; white-space:nowrap; font-size:11px; color:var(--ink2); font-weight:600">🏎️ لوکس</div>
+              </div>
+              <!-- Bottom Nav -->
+              <div style="position:absolute; bottom:0; left:0; right:0; background:#fff; border-top:1px solid #e8e4df; display:flex; padding:8px 0 14px">
+                <div style="flex:1; text-align:center; font-size:9px; color:var(--accent); font-weight:700">🏠<br>خانه</div>
+                <div style="flex:1; text-align:center; font-size:9px; color:var(--ink3)">🔍<br>جستجو</div>
+                <div style="flex:1; text-align:center; font-size:9px; color:var(--ink3)">❤️<br>علاقه‌مندی</div>
+                <div style="flex:1; text-align:center; font-size:9px; color:var(--ink3)">👤<br>من</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="text-align:center; font-size:11px; color:var(--ink3); margin-bottom:12px; font-weight:600">لیست نتایج</div>
+          <div class="mobile-frame">
+            <div class="mobile-screen">
+              <div class="mobile-notch"><div class="notch-bar"></div></div>
+              <div style="background:#fff; border-bottom:1px solid #e8e4df; padding:8px 12px">
+                <div style="background:#f0ede8; border-radius:8px; padding:7px 12px; font-size:11px; color:var(--ink2); display:flex; align-items:center; gap:8px">🔍 فرودگاه دبی · ۷ روز · همه</div>
+              </div>
+              <div style="background:#f7f5f2; padding:8px 12px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e8e4df">
+                <span style="font-size:11px; color:var(--ink2)"><strong>۴۷</strong> نتیجه</span>
+                <div style="display:flex; gap:6px">
+                  <div style="background:#fff; border:1px solid #e8e4df; border-radius:6px; padding:4px 8px; font-size:10px; color:var(--ink2)">🔽 فیلتر</div>
+                  <div style="background:#fff; border:1px solid #e8e4df; border-radius:6px; padding:4px 8px; font-size:10px; color:var(--ink2)">↕️ مرتب‌سازی</div>
+                </div>
+              </div>
+              <div class="mobile-car-list" style="padding-top:10px">
+                <div class="mobile-car-item">
+                  <div class="mobile-car-img">🚙</div>
+                  <div style="flex:1">
+                    <div class="mobile-car-name">Hyundai Accent</div>
+                    <div class="mobile-car-co">Budget UAE · DXB</div>
+                    <div style="font-size:9px; color:#f59e0b; margin-top:3px">★★★★★ ۴.۷</div>
+                  </div>
+                  <div style="text-align:left">
+                    <div class="mobile-car-price">AED 89</div>
+                    <div style="font-size:9px; color:var(--ink3)">/روز</div>
+                  </div>
+                </div>
+                <div class="mobile-car-item" style="border-color:var(--accent2)">
+                  <div class="mobile-car-img">🚗</div>
+                  <div style="flex:1">
+                    <div style="font-size:9px; color:var(--accent2); font-weight:700; margin-bottom:2px">⭐ ویژه</div>
+                    <div class="mobile-car-name">Toyota Camry</div>
+                    <div class="mobile-car-co">Hertz · Marina</div>
+                    <div style="font-size:9px; color:#f59e0b; margin-top:3px">★★★★☆ ۴.۲</div>
+                  </div>
+                  <div style="text-align:left">
+                    <div class="mobile-car-price">AED 120</div>
+                    <div style="font-size:9px; color:var(--ink3)">/روز</div>
+                  </div>
+                </div>
+                <div class="mobile-car-item">
+                  <div class="mobile-car-img">🚕</div>
+                  <div style="flex:1">
+                    <div class="mobile-car-name">Kia Sportage</div>
+                    <div class="mobile-car-co">Europcar · DIFC</div>
+                    <div style="font-size:9px; color:#f59e0b; margin-top:3px">★★★★☆ ۴.۰</div>
+                  </div>
+                  <div style="text-align:left">
+                    <div class="mobile-car-price">AED 150</div>
+                    <div style="font-size:9px; color:var(--ink3)">/روز</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════ DASHBOARD ════════════ -->
+    <div id="screen-dashboard" class="screen">
+      <div class="screen-label">صفحه ۵ / ۶ — B2B DASHBOARD</div>
+      <div class="screen-title">داشبورد مدیریت شرکت‌های اجاره</div>
+      <div class="screen-desc">پنل اختصاصی هر شرکت برای مشاهده عملکرد، کلیک‌ها و مدیریت موجودی</div>
+
+      <div class="annot-list">
+        <div class="annot-list-title">📌 یادداشت‌های طراحی</div>
+        <div class="annot-item"><div class="annot-num">1</div>Login جداگانه برای شرکت‌ها — زیردامنه: dashboard.carsearch.ae</div>
+        <div class="annot-item"><div class="annot-num">2</div>KPIها: Impressions، Clicks، CTR، Redirects، Commission owed</div>
+        <div class="annot-item"><div class="annot-num">3</div>Chart: هفتگی/ماهانه — داده از Analytics DB</div>
+        <div class="annot-item"><div class="annot-num">4</div>بخش موجودی: شرکت می‌تواند قیمت و availability را مستقیم ویرایش کند</div>
+      </div>
+
+      <div class="mockup-frame">
+        <div class="browser-bar">
+          <div class="browser-dot bd-red"></div>
+          <div class="browser-dot bd-yellow"></div>
+          <div class="browser-dot bd-green"></div>
+          <div class="browser-url">https://dashboard.carsearch.ae — Budget UAE</div>
+        </div>
+        <div class="mockup-body">
+          <div class="dash-layout">
+            <div class="dash-sidebar">
+              <div class="dash-logo">carsearch.ae</div>
+              <div class="dash-nav-item active">📊 داشبورد</div>
+              <div class="dash-nav-item">🚗 موجودی خودروها</div>
+              <div class="dash-nav-item">📈 آمار و کلیک</div>
+              <div class="dash-nav-item">💰 درآمد و صورت‌حساب</div>
+              <div class="dash-nav-item">⭐ نظرات</div>
+              <div class="dash-nav-item">⚙️ تنظیمات</div>
+            </div>
+            <div class="dash-content">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px">
+                <div style="font-size:14px; font-weight:700; color:var(--ink)">خوش آمدید، Budget UAE 👋</div>
+                <div style="font-size:11px; color:var(--ink3)">هفته جاری: ۲۷ اردیبهشت – ۲ خرداد</div>
+              </div>
+              <div class="dash-grid annotated">
+                <div class="annot" style="top:-10px; right:4px">2</div>
+                <div class="kpi-card">
+                  <div class="kpi-val">۲,۴۸۱</div>
+                  <div class="kpi-label">نمایش‌ها (Impressions)</div>
+                  <div class="kpi-change">↑ ۱۲٪ نسبت به هفته قبل</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-val">۳۴۲</div>
+                  <div class="kpi-label">کلیک (Clicks)</div>
+                  <div class="kpi-change">↑ ۸٪</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-val">13.8%</div>
+                  <div class="kpi-label">نرخ کلیک (CTR)</div>
+                  <div class="kpi-change down">↓ ۲٪</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-val">AED 840</div>
+                  <div class="kpi-label">کمیسیون این هفته</div>
+                  <div class="kpi-change">↑ ۱۵٪</div>
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
+                <div class="chart-placeholder annotated">
+                  <div class="annot" style="top:8px; left:8px">3</div>
+                  <div class="chart-title">کلیک‌های هفتگی</div>
+                  <div class="chart-bars">
+                    <div class="chart-bar" style="height:30%"></div>
+                    <div class="chart-bar" style="height:55%"></div>
+                    <div class="chart-bar" style="height:45%"></div>
+                    <div class="chart-bar" style="height:80%"></div>
+                    <div class="chart-bar" style="height:65%"></div>
+                    <div class="chart-bar" style="height:90%"></div>
+                    <div class="chart-bar" style="height:70%"></div>
+                  </div>
+                </div>
+                <div class="chart-placeholder">
+                  <div class="chart-title">محبوب‌ترین خودروها</div>
+                  <div style="font-size:12px; color:var(--ink2)">
+                    <div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid #f0ede8">
+                      <span>Toyota Camry 2024</span><span style="font-weight:700">۱۲۸ کلیک</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid #f0ede8">
+                      <span>Hyundai Accent 2024</span><span style="font-weight:700">۹۴ کلیک</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; padding:4px 0">
+                      <span>Kia Sportage 2024</span><span style="font-weight:700">۷۱ کلیک</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════ COMPONENTS ════════════ -->
+    <div id="screen-components" class="screen">
+      <div class="screen-label">صفحه ۶ / ۶ — DESIGN SYSTEM</div>
+      <div class="screen-title">کامپوننت‌ها و Design System</div>
+      <div class="screen-desc">اجزای مشترک که در همه صفحات استفاده می‌شوند</div>
+
+      <div class="section-divider"><span>رنگ‌ها</span></div>
+      <div style="display:flex; gap:12px; margin-bottom:32px; flex-wrap:wrap">
+        <div style="text-align:center">
+          <div style="width:64px; height:64px; background:#c8410a; border-radius:10px; margin-bottom:6px"></div>
+          <div style="font-size:10px; font-family:'DM Mono', monospace; color:var(--ink3)">#c8410a<br>Primary</div>
+        </div>
+        <div style="text-align:center">
+          <div style="width:64px; height:64px; background:#1a5cad; border-radius:10px; margin-bottom:6px"></div>
+          <div style="font-size:10px; font-family:'DM Mono', monospace; color:var(--ink3)">#1a5cad<br>Secondary</div>
+        </div>
+        <div style="text-align:center">
+          <div style="width:64px; height:64px; background:#1a1a2e; border-radius:10px; margin-bottom:6px"></div>
+          <div style="font-size:10px; font-family:'DM Mono', monospace; color:var(--ink3)">#1a1a2e<br>Hero BG</div>
+        </div>
+        <div style="text-align:center">
+          <div style="width:64px; height:64px; background:#f0ede8; border-radius:10px; border:1px solid #e8e4df; margin-bottom:6px"></div>
+          <div style="font-size:10px; font-family:'DM Mono', monospace; color:var(--ink3)">#f0ede8<br>Background</div>
+        </div>
+        <div style="text-align:center">
+          <div style="width:64px; height:64px; background:#f59e0b; border-radius:10px; margin-bottom:6px"></div>
+          <div style="font-size:10px; font-family:'DM Mono', monospace; color:var(--ink3)">#f59e0b<br>Stars</div>
+        </div>
+        <div style="text-align:center">
+          <div style="width:64px; height:64px; background:#1a1a1a; border-radius:10px; margin-bottom:6px"></div>
+          <div style="font-size:10px; font-family:'DM Mono', monospace; color:var(--ink3)">#1a1a1a<br>Text</div>
+        </div>
+      </div>
+
+      <div class="section-divider"><span>دکمه‌ها</span></div>
+      <div style="display:flex; gap:12px; margin-bottom:32px; flex-wrap:wrap; align-items:center">
+        <div class="ui-btn ui-btn-primary">رزرو کنید ↗</div>
+        <div class="ui-btn ui-btn-blue">نمایش قیمت</div>
+        <div class="ui-btn ui-btn-outline">جزئیات بیشتر</div>
+        <div class="ui-btn" style="background:#f0ede8; color:var(--ink2); border:1px solid var(--border)">ذخیره</div>
+        <div class="ui-btn" style="background:#fee2e2; color:#dc2626; border:1px solid #fca5a5">حذف</div>
+      </div>
+
+      <div class="section-divider"><span>badge‌ها</span></div>
+      <div style="display:flex; gap:10px; margin-bottom:32px; flex-wrap:wrap; align-items:center">
+        <span class="badge-featured">⭐ نمایش ویژه</span>
+        <span style="font-size:11px; background:#f0fdf4; color:#16a34a; border:1px solid #bbf7d0; padding:3px 10px; border-radius:20px; font-weight:600">✓ موجود</span>
+        <span style="font-size:11px; background:#fff7ed; color:#ea580c; border:1px solid #fed7aa; padding:3px 10px; border-radius:20px; font-weight:600">⚡ آخرین موجودی</span>
+        <span style="font-size:11px; background:#f1f5f9; color:#475569; border:1px solid #cbd5e1; padding:3px 10px; border-radius:20px; font-weight:600">📅 اتوماتیک</span>
+        <span style="font-size:11px; background:#fef2f2; color:#dc2626; border:1px solid #fca5a5; padding:3px 10px; border-radius:20px; font-weight:600">✗ ناموجود</span>
+      </div>
+
+      <div class="section-divider"><span>کارت خودرو — حالت‌ها</span></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px">
+        <div>
+          <div style="font-size:11px; color:var(--ink3); margin-bottom:8px; font-weight:600">حالت عادی</div>
+          <div class="car-card">
+            <div class="car-img-placeholder" style="width:80px; height:50px; font-size:24px">🚗</div>
+            <div>
+              <div class="car-name" style="font-size:13px">Toyota Camry</div>
+              <div class="car-company">Budget UAE</div>
+              <div class="car-rating"><span class="stars">★★★★☆</span> ۴.۲</div>
+            </div>
+            <div class="car-price-box">
+              <div class="car-price" style="font-size:18px">AED 120</div>
+              <div class="car-price-per">/روز</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px; color:var(--ink3); margin-bottom:8px; font-weight:600">حالت Featured</div>
+          <div class="car-card featured">
+            <div class="car-img-placeholder" style="width:80px; height:50px; font-size:24px">🚙</div>
+            <div>
+              <div class="badge-featured">⭐ ویژه</div>
+              <div class="car-name" style="font-size:13px">Hyundai Accent</div>
+              <div class="car-company">Europcar</div>
+              <div class="car-rating"><span class="stars">★★★★★</span> ۴.۷</div>
+            </div>
+            <div class="car-price-box">
+              <div class="car-price" style="font-size:18px">AED 89</div>
+              <div class="car-price-per">/روز</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.stab').forEach(b => b.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+function setSidebar(el) {
+  document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>

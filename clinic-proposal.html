@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پروپوزال سامانه جامع مدیریت کلینیک دکتر آقابابایی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0a7c7c;
+    --primary-light: #0f9e9e;
+    --primary-dark: #065f5f;
+    --accent: #00c4aa;
+    --accent2: #e8f7f7;
+    --white: #ffffff;
+    --bg: #f0fafa;
+    --bg2: #e2f4f4;
+    --text: #1a2e2e;
+    --text-light: #4a6a6a;
+    --border: #b2dede;
+    --card: #ffffff;
+    --shadow: 0 4px 24px rgba(10,124,124,0.10);
+    --radius: 18px;
+    --radius-sm: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    direction: rtl;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--primary-dark);
+    box-shadow: 0 2px 16px rgba(10,124,124,0.18);
+    padding: 0 12px;
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 10px 0;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,0.75);
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+    text-decoration: none;
+  }
+  .nav-btn .icon { font-size: 20px; line-height: 1; }
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--accent);
+    color: #fff;
+  }
+  .nav-logo {
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    white-space: nowrap;
+    padding: 8px 16px;
+    border-left: 2px solid rgba(255,255,255,0.15);
+    margin-left: 8px;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--accent) 100%);
+    color: #fff;
+    padding: 60px 24px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    top: -100px; left: -100px;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    bottom: -80px; right: -80px;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50px;
+    padding: 5px 18px;
+    font-size: 13px;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 4vw, 40px);
+    font-weight: 800;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  .hero p {
+    font-size: 15px;
+    opacity: 0.85;
+    max-width: 600px;
+    margin: 0 auto 28px;
+    line-height: 1.8;
+  }
+  .hero-badges {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .hero-badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 50px;
+    padding: 6px 16px;
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* SECTIONS */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+  .section { padding: 48px 16px; }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .section-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(10,124,124,0.2);
+  }
+  .section-title h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+  .section-title p {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(10,124,124,0.15);
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .card-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--accent2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+  .card-features {
+    list-style: none;
+  }
+  .card-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 5px 0;
+    font-size: 13px;
+    color: var(--text-light);
+    border-bottom: 1px solid #f0f8f8;
+  }
+  .card-features li:last-child { border-bottom: none; }
+  .card-features li::before {
+    content: '✓';
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 13px;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+  .card-benefit {
+    margin-top: 14px;
+    background: var(--accent2);
+    border-right: 3px solid var(--accent);
+    padding: 8px 12px;
+    border-radius: 0 8px 8px 0;
+    font-size: 12.5px;
+    color: var(--primary-dark);
+    font-weight: 500;
+  }
+
+  /* PHASES */
+  .phases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .phase-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 2px solid var(--border);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .phase-header {
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+  }
+  .phase-1 .phase-header { background: linear-gradient(135deg, #0a7c7c, #0f9e9e); }
+  .phase-2 .phase-header { background: linear-gradient(135deg, #0a6b5f, #0d8f7e); }
+  .phase-3 .phase-header { background: linear-gradient(135deg, #065f5f, #0a7c7c); }
+  .phase-header h3 { font-size: 17px; font-weight: 700; }
+  .phase-header .time-badge {
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 12px;
+  }
+  .phase-body { padding: 20px 24px; }
+  .phase-items {
+    list-style: none;
+    margin-bottom: 16px;
+  }
+  .phase-items li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    font-size: 13.5px;
+    border-bottom: 1px solid #f0f8f8;
+  }
+  .phase-items li:last-child { border-bottom: none; }
+  .phase-items li::before {
+    content: '◆';
+    font-size: 8px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .phase-price {
+    background: var(--accent2);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+  .phase-price .price-label { font-size: 12px; color: var(--text-light); }
+  .phase-price .price-val { font-size: 22px; font-weight: 800; color: var(--primary-dark); margin-top: 2px; }
+
+  /* TIMELINE */
+  .timeline {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .timeline-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f8f8;
+  }
+  .timeline-row:last-child { border-bottom: none; }
+  .tl-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: var(--accent2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .tl-name { flex: 1; font-size: 14px; font-weight: 500; }
+  .tl-dur {
+    background: var(--primary-dark);
+    color: #fff;
+    padding: 3px 12px;
+    border-radius: 50px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  /* TOTAL PRICE */
+  .total-price-box {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    border-radius: var(--radius);
+    padding: 36px;
+    text-align: center;
+    color: #fff;
+    margin: 32px 0;
+    box-shadow: 0 8px 32px rgba(10,124,124,0.25);
+  }
+  .total-price-box .tpb-label { font-size: 14px; opacity: 0.8; margin-bottom: 8px; }
+  .total-price-box .tpb-val { font-size: 48px; font-weight: 800; line-height: 1; }
+  .total-price-box .tpb-currency { font-size: 20px; opacity: 0.8; margin-top: 6px; }
+  .total-price-box .tpb-note { font-size: 12px; opacity: 0.6; margin-top: 16px; }
+
+  /* SUPPORT */
+  .support-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .support-item {
+    background: var(--card);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    text-align: center;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .support-item .si-icon { font-size: 28px; margin-bottom: 10px; }
+  .support-item h4 { font-size: 14px; font-weight: 600; color: var(--primary-dark); }
+
+  /* QUOTE FORM */
+  .quote-section {
+    background: var(--bg2);
+    padding: 48px 16px;
+    border-top: 2px solid var(--border);
+  }
+  .quote-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 36px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .quote-title {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .quote-title h2 { font-size: 24px; font-weight: 800; color: var(--primary-dark); }
+  .quote-title p { font-size: 13.5px; color: var(--text-light); margin-top: 6px; }
+
+  /* MODULE CHECKBOXES */
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .module-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    user-select: none;
+  }
+  .module-check:hover { border-color: var(--accent); background: var(--accent2); }
+  .module-check.checked { border-color: var(--primary); background: #e0f5f5; }
+  .module-check input[type="checkbox"] { display: none; }
+  .check-box {
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+    transition: background 0.2s, border-color 0.2s;
+    background: #fff;
+  }
+  .module-check.checked .check-box {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .module-info { flex: 1; }
+  .module-info .mod-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .module-info .mod-price { font-size: 12px; color: var(--primary); font-weight: 700; margin-top: 2px; }
+  .module-icon { font-size: 18px; }
+
+  /* PHASE SELECTOR */
+  .phase-selector {
+    margin-bottom: 24px;
+  }
+  .phase-selector h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .phase-btns {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .phase-btn {
+    padding: 8px 18px;
+    border-radius: 50px;
+    border: 2px solid var(--border);
+    background: #fff;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text);
+  }
+  .phase-btn:hover { border-color: var(--accent); background: var(--accent2); }
+  .phase-btn.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+
+  /* QUOTE RESULT */
+  .quote-result {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    border-radius: var(--radius);
+    padding: 28px;
+    color: #fff;
+    margin-top: 24px;
+  }
+  .quote-result h3 { font-size: 16px; margin-bottom: 16px; opacity: 0.9; }
+  .quote-items { margin-bottom: 16px; }
+  .quote-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    font-size: 13.5px;
+  }
+  .quote-item:last-child { border-bottom: none; }
+  .quote-item .qi-name { opacity: 0.85; }
+  .quote-item .qi-price { font-weight: 700; }
+  .quote-divider {
+    border-top: 2px solid rgba(255,255,255,0.3);
+    margin: 8px 0;
+  }
+  .quote-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 22px;
+    font-weight: 800;
+    margin-top: 4px;
+  }
+  .quote-total .qt-label { font-size: 15px; opacity: 0.8; }
+  .quote-empty {
+    text-align: center;
+    padding: 24px;
+    opacity: 0.6;
+    font-size: 14px;
+  }
+
+  /* CLIENT INFO */
+  .client-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .client-info .full-width { grid-column: 1 / -1; }
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 6px;
+  }
+  .form-group input, .form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 13.5px;
+    color: var(--text);
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.2s;
+    direction: rtl;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); background: #fff; }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+
+  .btn-print {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: opacity 0.2s;
+  }
+  .btn-print:hover { opacity: 0.9; }
+
+  /* DIVIDER */
+  .section-sep {
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent), var(--bg));
+    border: none;
+    margin: 0;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--primary-dark);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+  }
+
+  /* PRINT */
+  @media print {
+    nav, .hero, .section-sep, .btn-print, .phase-selector, .modules-grid, .client-info label, .form-group input { display: none; }
+    .quote-result { background: #f0f8f8 !important; color: #000 !important; }
+  }
+
+  @media (max-width: 600px) {
+    .client-info { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 22px; }
+    .total-price-box .tpb-val { font-size: 36px; }
+    .quote-container { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">🏥 کلینیک دکتر آقابابایی</div>
+    <a href="#intro" class="nav-btn"><span class="icon">📋</span>معرفی</a>
+    <a href="#features" class="nav-btn"><span class="icon">⚙️</span>ویژگی‌ها</a>
+    <a href="#phases" class="nav-btn"><span class="icon">🚀</span>فازبندی</a>
+    <a href="#timeline" class="nav-btn"><span class="icon">📅</span>زمان‌بندی</a>
+    <a href="#support" class="nav-btn"><span class="icon">🛡️</span>پشتیبانی</a>
+    <a href="#quote" class="nav-btn"><span class="icon">💰</span>پیش‌فاکتور</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="intro">
+  <div class="hero-tag">📄 پروپوزال رسمی · ۱۴۰۴</div>
+  <h1>سامانه جامع مدیریت کلینیک<br>دکتر آقابابایی</h1>
+  <p>راهکاری مدرن، امن و یکپارچه برای مدیریت تمام فرآیندهای کلینیک؛ از نوبت‌دهی تا حسابداری و ارتباط با بیماران</p>
+  <div class="hero-badges">
+    <span class="hero-badge">🌐 کاملاً تحت وب</span>
+    <span class="hero-badge">📱 ریسپانسیو</span>
+    <span class="hero-badge">🔒 امنیت پیشرفته</span>
+    <span class="hero-badge">☁️ بکاپ خودکار</span>
+    <span class="hero-badge">📲 PWA موبایل</span>
+  </div>
+</div>
+
+<hr class="section-sep">
+
+<!-- FEATURES -->
+<div class="section" id="features">
+  <div class="container">
+    <div class="section-title">
+      <div class="section-icon">⚙️</div>
+      <div>
+        <h2>ویژگی‌ها و ماژول‌های سیستم</h2>
+        <p>۱۱ ماژول تخصصی برای پوشش کامل نیازهای کلینیک</p>
+      </div>
+    </div>
+    <div class="cards-grid">
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon">📊</div>
+          <h3>۱. داشبورد مدیریتی هوشمند</h3>
+        </div>
+        <ul class="card-features">
+          <li>نمایش تعداد مراجعات و نوبت‌های روزانه</li>
+          <li>درآمد روزانه و ماهانه</li>
+          <li>هشدار کالاهای رو به اتمام</li>
+          <li>هشدار تاریخ انقضای محصولات</li>
+          <li>نمایش اقساط معوق</li>
+          <li>عملکرد پزشکان و اعلان‌های سیستمی</li>
+        </ul>
+        <div class="card-benefit">💡 مدیریت کامل کلینیک از یک صفحه</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon">🗂️</div>
+          <h3>۲. مدیریت بیماران و پرونده پزشکی</h3>
+        </div>
+        <ul class="card-features">
+          <li>پرونده الکترونیکی کامل برای هر بیمار</li>
+          <li>ثبت سوابق درمان و خدمات</li>
+          <li>ذخیره تصاویر و فایل‌ها</li>
+          <li>ثبت نسخه پزشک</li>
+          <li>تاریخچه مراجعات</li>
+          <li>ثبت حساسیت دارویی و بیماری زمینه‌ای</li>
+        </ul>
+        <div class="card-benefit">💡 دسترسی بیمار به پرونده از طریق پنل شخصی</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon">📅</div>
+          <h3>۳. سیستم نوبت‌دهی آنلاین و حضوری</h3>
+        </div>
+        <ul class="card-features">
+          <li>رزرو آنلاین توسط بیمار</li>
+          <li>ثبت نوبت توسط منشی</li>
+          <li>انتخاب پزشک و خدمات</li>
+          <li>لغو و جابجایی نوبت</li>
+          <li>مدیریت تقویم و شیفت پزشکان</li>
+          <li>ارسال پیامک تایید، یادآوری و تغییرات</li>
+        </ul>
+        <div class="card-benefit">💡 کاهش تماس تلفنی و افزایش نظم پذیرش</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon">👤</div>
+          <h3>۴. پنل اختصاصی بیماران</h3>
+        </div>
+        <ul class="card-features">
+          <li>مشاهده پرونده و سوابق مراجعات</li>
+          <li>مشاهده نسخه‌های پزشک</li>
+          <li>پرداخت آنلاین و مشاهده اقساط</li>
+          <li>رزرو نوبت آنلاین</li>
+          <li>دریافت فاکتور</li>
+        </ul>
+        <div class="card-benefit">💡 افزایش رضایت و تجربه حرفه‌ای بیماران</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon">💰</div>
+          <h3>۵. سیستم حسابداری و مالی پیشرفته</h3>
+        </div>
+        <ul class="card-features">
+          <li>ثبت دریافت و پرداخت و مدیریت صندوق</li>
+          <li>سیستم اقساطی و مدیریت تخفیف‌ها</li>
+          <li>تسویه و کمیسیون پزشکان</li>
+          <li>گزارش درآمد و سود و زیان</li>
+          <li>گزارش بیماران بدهکار و اقساط معوق</li>
+        </ul>
+        <div class="card-benefit">💡 کنترل کامل وضعیت مالی کلینیک</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon">📦</div>
+          <h3>۶. سیستم انبارداری هوشمند</h3>
+        </div>
+        <ul class="card-features">
+          <li>تعریف کالا با کد و موجودی</li>
+          <li>ثبت تاریخ انقضا و هشدار اتمام</li>
+          <li>ثبت ورود و خروج کالا</li>
+          <li>مدیریت تامین‌کنندگان</li>
+        </ul>
+        <div class="card-benefit">💡 جلوگیری از کمبود و مدیریت دقیق هزینه‌ها</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon">🔐</div>
+          <h3>۷. سیستم نقش و سطح دسترسی</h3>
+        </div>
+        <ul class="card-features">
+          <li>نقش‌های مدیر، پزشک، منشی، حسابدار، انباردار</li>
+          <li>تعریف دسترسی اختصاصی هر کاربر</li>
+          <li>محدودسازی صفحات</li>
+          <li>ثبت لاگ فعالیت کاربران</li>
+        </ul>
+        <div class="card-benefit">💡 افزایش امنیت و کنترل سیستم</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon">📞</div>
+          <h3>۸. اتصال به VOIP و کال‌سنتر</h3>
+        </div>
+        <ul class="card-features">
+          <li>نمایش خودکار پرونده هنگام تماس</li>
+          <li>نمایش اطلاعات تماس‌گیرنده</li>
+          <li>ثبت تاریخچه تماس‌ها</li>
+          <li>اتصال به سانترال کلینیک</li>
+        </ul>
+        <div class="card-benefit">💡 افزایش سرعت پاسخگویی و حرفه‌ای شدن</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon">📣</div>
+          <h3>۹. سیستم CRM و بازاریابی</h3>
+        </div>
+        <ul class="card-features">
+          <li>ارسال پیامک گروهی و کمپین تبلیغاتی</li>
+          <li>تعریف تخفیف و جشنواره</li>
+          <li>مدیریت معرف‌ها</li>
+          <li>نظرسنجی بیماران</li>
+          <li>پیگیری بیماران مراجعه نکرده</li>
+        </ul>
+        <div class="card-benefit">💡 افزایش بازگشت بیماران و رشد درآمد</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon">🖥️</div>
+          <h3>۱۰. پنل مدیریت سیستم</h3>
+        </div>
+        <ul class="card-features">
+          <li>مدیریت کاربران، خدمات و پزشکان</li>
+          <li>تنظیمات پیامک و مالی</li>
+          <li>مدیریت تعرفه‌ها و سایت</li>
+          <li>مدیریت اعلان‌ها و تنظیمات امنیتی</li>
+        </ul>
+        <div class="card-benefit">💡 کنترل کامل تمامی بخش‌های سیستم</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon">🌐</div>
+          <h3>۱۱. اتصال به سایت کلینیک</h3>
+        </div>
+        <ul class="card-features">
+          <li>رزرو آنلاین از سایت</li>
+          <li>انتخاب خدمات و پزشک</li>
+          <li>پرداخت آنلاین مستقیم</li>
+          <li>اتصال مستقیم به CRM</li>
+        </ul>
+        <div class="card-benefit">💡 افزایش جذب بیمار و کاهش بار تماس تلفنی</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<hr class="section-sep">
+
+<!-- PHASES -->
+<div class="section" id="phases">
+  <div class="container">
+    <div class="section-title">
+      <div class="section-icon">🚀</div>
+      <div>
+        <h2>فازبندی اجرای پروژه</h2>
+        <p>اجرا در سه فاز مستقل برای راه‌اندازی سریع‌تر</p>
+      </div>
+    </div>
+    <div class="phases-grid">
+      <div class="phase-card phase-1">
+        <div class="phase-header">
+          <h3>🔹 فاز اول — ماژول‌های حیاتی</h3>
+          <span class="time-badge">۴–۵ هفته</span>
+        </div>
+        <div class="phase-body">
+          <ul class="phase-items">
+            <li>مدیریت بیماران</li>
+            <li>پرونده پزشکی</li>
+            <li>نوبت‌دهی</li>
+            <li>داشبورد</li>
+            <li>حسابداری پایه</li>
+            <li>کاربران و دسترسی‌ها</li>
+          </ul>
+          <div class="phase-price">
+            <div class="price-label">هزینه این فاز</div>
+            <div class="price-val">۱۱۰,۰۰۰,۰۰۰</div>
+            <div class="price-label">تومان</div>
+          </div>
+        </div>
+      </div>
+      <div class="phase-card phase-2">
+        <div class="phase-header">
+          <h3>🔹 فاز دوم — ماژول‌های مدیریتی</h3>
+          <span class="time-badge">۳ هفته</span>
+        </div>
+        <div class="phase-body">
+          <ul class="phase-items">
+            <li>انبارداری</li>
+            <li>اقساط</li>
+            <li>کمیسیون</li>
+            <li>CRM</li>
+            <li>گزارشات پیشرفته</li>
+            <li>تخفیف و جشنواره</li>
+          </ul>
+          <div class="phase-price">
+            <div class="price-label">هزینه این فاز</div>
+            <div class="price-val">۷۰,۰۰۰,۰۰۰</div>
+            <div class="price-label">تومان</div>
+          </div>
+        </div>
+      </div>
+      <div class="phase-card phase-3">
+        <div class="phase-header">
+          <h3>🔹 فاز سوم — امکانات پیشرفته</h3>
+          <span class="time-badge">۲–۳ هفته</span>
+        </div>
+        <div class="phase-body">
+          <ul class="phase-items">
+            <li>اتصال VOIP</li>
+            <li>اتصال سایت</li>
+            <li>پنل بیماران</li>
+            <li>امنیت پیشرفته</li>
+            <li>نسخه موبایل PWA</li>
+          </ul>
+          <div class="phase-price">
+            <div class="price-label">هزینه این فاز</div>
+            <div class="price-val">۷۰,۰۰۰,۰۰۰</div>
+            <div class="price-label">تومان</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="total-price-box">
+      <div class="tpb-label">مبلغ کل پروژه (هر سه فاز)</div>
+      <div class="tpb-val">۲۵۰,۰۰۰,۰۰۰</div>
+      <div class="tpb-currency">تومان</div>
+      <div class="tpb-note">* شامل ۶ ماه پشتیبانی رایگان · بکاپ خودکار · آموزش کاربران</div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-sep">
+
+<!-- TIMELINE -->
+<div class="section" id="timeline">
+  <div class="container">
+    <div class="section-title">
+      <div class="section-icon">📅</div>
+      <div>
+        <h2>زمان‌بندی اجرای پروژه</h2>
+        <p>مدت زمان کل: ۱۰ تا ۱۲ هفته کاری</p>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-row"><div class="tl-icon">🔍</div><div class="tl-name">تحلیل و طراحی سیستم</div><div class="tl-dur">۱ هفته</div></div>
+      <div class="timeline-row"><div class="tl-icon">🎨</div><div class="tl-name">طراحی UI/UX</div><div class="tl-dur">۱ هفته</div></div>
+      <div class="timeline-row"><div class="tl-icon">💻</div><div class="tl-name">توسعه هسته اصلی سیستم</div><div class="tl-dur">۴ هفته</div></div>
+      <div class="timeline-row"><div class="tl-icon">💰</div><div class="tl-name">حسابداری و انبارداری</div><div class="tl-dur">۲ هفته</div></div>
+      <div class="timeline-row"><div class="tl-icon">📣</div><div class="tl-name">CRM و پیامک</div><div class="tl-dur">۱ هفته</div></div>
+      <div class="timeline-row"><div class="tl-icon">📞</div><div class="tl-name">اتصال VOIP</div><div class="tl-dur">۱ هفته</div></div>
+      <div class="timeline-row"><div class="tl-icon">✅</div><div class="tl-name">تست و بهینه‌سازی</div><div class="tl-dur">۱ هفته</div></div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-sep">
+
+<!-- SUPPORT -->
+<div class="section" id="support">
+  <div class="container">
+    <div class="section-title">
+      <div class="section-icon">🛡️</div>
+      <div>
+        <h2>پشتیبانی و خدمات پس از اجرا</h2>
+        <p>۶ ماه پشتیبانی رایگان پس از تحویل پروژه</p>
+      </div>
+    </div>
+    <div class="support-grid">
+      <div class="support-item"><div class="si-icon">🐛</div><h4>رفع خطا</h4></div>
+      <div class="support-item"><div class="si-icon">🎓</div><h4>آموزش کاربران</h4></div>
+      <div class="support-item"><div class="si-icon">🔧</div><h4>پشتیبانی فنی</h4></div>
+      <div class="support-item"><div class="si-icon">💾</div><h4>بکاپ‌گیری منظم</h4></div>
+      <div class="support-item"><div class="si-icon">⚡</div><h4>بهینه‌سازی سیستم</h4></div>
+      <div class="support-item"><div class="si-icon">🔒</div><h4>SSL و امنیت</h4></div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-sep">
+
+<!-- QUOTE FORM -->
+<div class="quote-section" id="quote">
+  <div class="quote-container">
+    <div class="quote-title">
+      <h2>🧾 پیش‌فاکتور اختصاصی</h2>
+      <p>ماژول‌های مورد نیاز را انتخاب کنید تا هزینه تخمینی محاسبه شود</p>
+    </div>
+
+    <!-- Phase Quick Select -->
+    <div class="phase-selector">
+      <h3>⚡ انتخاب سریع فاز:</h3>
+      <div class="phase-btns">
+        <button class="phase-btn" onclick="selectPhase(1)">فاز اول (۱۱۰ میلیون)</button>
+        <button class="phase-btn" onclick="selectPhase(2)">فاز اول + دوم (۱۸۰ میلیون)</button>
+        <button class="phase-btn" onclick="selectPhase(3)">همه فازها (۲۵۰ میلیون)</button>
+        <button class="phase-btn" onclick="selectPhase(0)">پاک کردن</button>
+      </div>
+    </div>
+
+    <!-- Module Checkboxes -->
+    <div class="modules-grid" id="modulesGrid">
+      <!-- Generated by JS -->
+    </div>
+
+    <!-- Client Info -->
+    <div style="font-size:14px;font-weight:700;color:var(--primary-dark);margin-bottom:12px;">👤 اطلاعات درخواست‌دهنده (اختیاری)</div>
+    <div class="client-info">
+      <div class="form-group">
+        <label>نام و نام خانوادگی</label>
+        <input type="text" id="clientName" placeholder="دکتر آقابابایی">
+      </div>
+      <div class="form-group">
+        <label>شماره تماس</label>
+        <input type="text" id="clientPhone" placeholder="۰۹۱۲...">
+      </div>
+      <div class="form-group full-width">
+        <label>توضیحات / نیازهای خاص</label>
+        <textarea id="clientNote" placeholder="در صورت نیاز توضیحات اضافه را اینجا بنویسید..."></textarea>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div class="quote-result" id="quoteResult">
+      <div class="quote-empty">⬆️ برای مشاهده پیش‌فاکتور، ماژول‌های مورد نظر را انتخاب کنید</div>
+    </div>
+
+    <button class="btn-print" onclick="window.print()">🖨️ چاپ / ذخیره پیش‌فاکتور</button>
+  </div>
+</div>
+
+<footer>
+  <div>با احترام — تیم توسعه سامانه جامع کلینیک دکتر آقابابایی</div>
+  <div style="margin-top:6px;font-size:11px;opacity:0.5;">این سند محرمانه است و صرفاً جهت ارائه به کلینیک تهیه شده است.</div>
+</footer>
+
+<script>
+  const modules = [
+    { id: 'm1',  name: 'داشبورد مدیریتی هوشمند',        icon: '📊', price: 15000000,  phase: 1 },
+    { id: 'm2',  name: 'مدیریت بیماران و پرونده پزشکی', icon: '🗂️', price: 25000000,  phase: 1 },
+    { id: 'm3',  name: 'سیستم نوبت‌دهی',                icon: '📅', price: 20000000,  phase: 1 },
+    { id: 'm4',  name: 'حسابداری پایه',                  icon: '💰', price: 20000000,  phase: 1 },
+    { id: 'm5',  name: 'کاربران و سطح دسترسی',           icon: '🔐', price: 10000000,  phase: 1 },
+    { id: 'm6',  name: 'پنل بیماران (آنلاین)',           icon: '👤', price: 20000000,  phase: 3 },
+    { id: 'm7',  name: 'انبارداری هوشمند',               icon: '📦', price: 15000000,  phase: 2 },
+    { id: 'm8',  name: 'سیستم اقساطی',                   icon: '📋', price: 10000000,  phase: 2 },
+    { id: 'm9',  name: 'کمیسیون پزشکان',                 icon: '👨‍⚕️', price: 10000000,  phase: 2 },
+    { id: 'm10', name: 'CRM و بازاریابی',                icon: '📣', price: 20000000,  phase: 2 },
+    { id: 'm11', name: 'گزارشات پیشرفته',                icon: '📈', price: 10000000,  phase: 2 },
+    { id: 'm12', name: 'تخفیف و جشنواره',                icon: '🎉', price: 5000000,   phase: 2 },
+    { id: 'm13', name: 'اتصال VOIP / کال‌سنتر',         icon: '📞', price: 25000000,  phase: 3 },
+    { id: 'm14', name: 'اتصال سایت کلینیک',             icon: '🌐', price: 20000000,  phase: 3 },
+    { id: 'm15', name: 'امنیت پیشرفته و PWA',            icon: '🛡️', price: 15000000,  phase: 3 },
+    { id: 'm16', name: 'پیامک و اطلاع‌رسانی',           icon: '💬', price: 10000000,  phase: 2 },
+  ];
+
+  const selected = new Set();
+
+  function fmt(n) {
+    return n.toLocaleString('fa-IR');
+  }
+
+  function renderModules() {
+    const grid = document.getElementById('modulesGrid');
+    grid.innerHTML = modules.map(m => `
+      <div class="module-check ${selected.has(m.id) ? 'checked' : ''}" id="mc_${m.id}" onclick="toggle('${m.id}')">
+        <div class="check-box">${selected.has(m.id) ? '✓' : ''}</div>
+        <div class="module-icon">${m.icon}</div>
+        <div class="module-info">
+          <div class="mod-name">${m.name}</div>
+          <div class="mod-price">${fmt(m.price)} تومان</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function toggle(id) {
+    if (selected.has(id)) selected.delete(id);
+    else selected.add(id);
+    renderModules();
+    renderQuote();
+    // clear phase buttons
+    document.querySelectorAll('.phase-btn').forEach(b => b.classList.remove('active'));
+  }
+
+  function renderQuote() {
+    const result = document.getElementById('quoteResult');
+    const sel = modules.filter(m => selected.has(m.id));
+    if (sel.length === 0) {
+      result.innerHTML = '<div class="quote-empty">⬆️ برای مشاهده پیش‌فاکتور، ماژول‌های مورد نظر را انتخاب کنید</div>';
+      return;
+    }
+    const total = sel.reduce((a, m) => a + m.price, 0);
+    const name = document.getElementById('clientName').value.trim();
+    const phone = document.getElementById('clientPhone').value.trim();
+    const note = document.getElementById('clientNote').value.trim();
+
+    result.innerHTML = `
+      <h3>🧾 پیش‌فاکتور سامانه مدیریت کلینیک دکتر آقابابایی</h3>
+      ${name || phone ? `<div style="font-size:12px;opacity:0.7;margin-bottom:12px;">${name ? 'مشتری: ' + name : ''}${phone ? ' | تماس: ' + phone : ''}</div>` : ''}
+      <div class="quote-items">
+        ${sel.map(m => `
+          <div class="quote-item">
+            <span class="qi-name">${m.icon} ${m.name}</span>
+            <span class="qi-price">${fmt(m.price)} تومان</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="quote-divider"></div>
+      <div class="quote-total">
+        <span class="qt-label">جمع کل</span>
+        <span>${fmt(total)} تومان</span>
+      </div>
+      ${note ? `<div style="font-size:12px;opacity:0.7;margin-top:12px;border-top:1px solid rgba(255,255,255,0.2);padding-top:10px;">📝 یادداشت: ${note}</div>` : ''}
+      <div style="font-size:11px;opacity:0.5;margin-top:10px;">* قیمت‌ها تخمینی و مشمول توافق نهایی می‌باشند.</div>
+    `;
+  }
+
+  function selectPhase(phase) {
+    selected.clear();
+    if (phase > 0) {
+      modules.forEach(m => { if (m.phase <= phase) selected.add(m.id); });
+    }
+    renderModules();
+    renderQuote();
+    document.querySelectorAll('.phase-btn').forEach((b, i) => {
+      b.classList.toggle('active', i === phase - 1);
+    });
+  }
+
+  // Init
+  renderModules();
+
+  // Nav active highlight on scroll
+  const sections = ['intro','features','phases','timeline','support','quote'];
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 80) cur = id;
+    });
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('href') === '#' + cur);
+    });
+  });
+</script>
+</body>
+</html>

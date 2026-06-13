@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRD — Dubai CarRental Compare</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --bg: #fafaf9;
+  --surface: #fff;
+  --surface2: #f5f3f0;
+  --ink: #111;
+  --ink2: #444;
+  --ink3: #888;
+  --border: #e4e0da;
+  --accent: #1d4ed8;
+  --accent2: #dc2626;
+  --accent3: #15803d;
+  --accent4: #b45309;
+  --tag-bg: #eff6ff;
+  --tag-c: #1d4ed8;
+}
+body {
+  font-family: 'Vazirmatn', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.75;
+}
+/* ─── COVER ─── */
+.cover {
+  background: var(--ink);
+  color: #fff;
+  padding: 64px 56px;
+  position: relative;
+  overflow: hidden;
+  min-height: 240px;
+}
+.cover::after {
+  content: 'PRD';
+  position: absolute;
+  bottom: -40px; left: -20px;
+  font-size: 200px;
+  font-weight: 900;
+  color: rgba(255,255,255,0.04);
+  line-height: 1;
+  pointer-events: none;
+}
+.cover-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  color: rgba(255,255,255,0.8);
+}
+.cover h1 {
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+.cover h1 span {
+  color: #60a5fa;
+}
+.cover-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 32px;
+}
+.cover-meta {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.meta-block { }
+.meta-key {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 3px;
+}
+.meta-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+}
+/* ─── LAYOUT ─── */
+.doc {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 40px 80px;
+}
+/* ─── SECTION ─── */
+.prd-section {
+  margin-bottom: 48px;
+}
+.sec-number {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--ink3);
+  margin-bottom: 4px;
+}
+.sec-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 6px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border);
+}
+.sec-desc {
+  font-size: 14px;
+  color: var(--ink3);
+  margin-bottom: 24px;
+}
+/* ─── PROSE ─── */
+p {
+  font-size: 14px;
+  color: var(--ink2);
+  margin-bottom: 14px;
+}
+/* ─── CALLOUT ─── */
+.callout {
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.callout-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.callout.blue { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+.callout.green { background: #f0fdf4; border: 1px solid #bbf7d0; color: #15803d; }
+.callout.amber { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+.callout.red { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+/* ─── TABLE ─── */
+.prd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.prd-table th {
+  background: var(--surface2);
+  padding: 10px 14px;
+  text-align: right;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: var(--ink3);
+  border-bottom: 1px solid var(--border);
+}
+.prd-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid rgba(228,224,218,0.5);
+  color: var(--ink2);
+  vertical-align: top;
+}
+.prd-table tr:last-child td { border-bottom: none; }
+.prd-table tr:hover td { background: #fafaf9; }
+.prd-table td:first-child { color: var(--ink); font-weight: 600; }
+/* ─── FEATURE CARDS ─── */
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+.fc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.fc-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.priority-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+.p-must { background: #fee2e2; color: #991b1b; }
+.p-should { background: #fef3c7; color: #92400e; }
+.p-could { background: #dbeafe; color: #1e40af; }
+.p-wont { background: #f1f5f9; color: #475569; }
+.fc-items { list-style: none; }
+.fc-items li {
+  font-size: 13px;
+  color: var(--ink3);
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(228,224,218,0.5);
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
+}
+.fc-items li:last-child { border-bottom: none; }
+.fc-items li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+/* ─── USER STORIES ─── */
+.story-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-right: 4px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+}
+.story-card.green { border-right-color: var(--accent3); }
+.story-card.amber { border-right-color: var(--accent4); }
+.story-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.story-label.green { color: var(--accent3); }
+.story-label.amber { color: var(--accent4); }
+.story-text {
+  font-size: 14px;
+  color: var(--ink2);
+  font-style: italic;
+  margin-bottom: 8px;
+}
+.story-criteria {
+  font-size: 12px;
+  color: var(--ink3);
+}
+.story-criteria span {
+  background: var(--surface2);
+  border-radius: 4px;
+  padding: 1px 7px;
+  display: inline-block;
+  margin: 2px 3px 2px 0;
+  border: 1px solid var(--border);
+}
+/* ─── API SPEC ─── */
+.api-block {
+  background: #1e1e2e;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.api-header {
+  background: #2a2a3e;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-family: 'DM Mono', monospace;
+}
+.method {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.m-get { background: #1a472a; color: #4ade80; }
+.m-post { background: #1e3a5f; color: #60a5fa; }
+.m-put { background: #4a3000; color: #fbbf24; }
+.m-delete { background: #4a0000; color: #f87171; }
+.endpoint-path { color: #a5b4fc; font-family: 'DM Mono', monospace; font-size: 12px; }
+.endpoint-desc { color: #64748b; font-size: 11px; margin-right: auto; }
+.api-body {
+  padding: 12px 16px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: #a0c4ff;
+  line-height: 1.8;
+}
+.ac { color: #4a6741; }
+.ak { color: #fbbf24; }
+.av { color: #86efac; }
+.as { color: #f9a8d4; }
+.an { color: #fb923c; }
+/* ─── METRIC CARD ─── */
+.metric-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 24px; }
+.metric-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+.metric-val { font-size: 24px; font-weight: 900; color: var(--ink); }
+.metric-name { font-size: 12px; color: var(--ink3); margin-top: 3px; }
+.metric-target { font-size: 11px; color: var(--accent3); font-weight: 600; margin-top: 6px; }
+/* ─── TIMELINE ─── */
+.timeline-item {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  position: relative;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  top: 28px; right: 19px;
+  width: 2px; bottom: -20px;
+  background: var(--border);
+}
+.timeline-item:last-child::before { display: none; }
+.t-circle {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  z-index: 1;
+}
+.t-circle.blue { background: #eff6ff; border-color: #bfdbfe; }
+.t-circle.green { background: #f0fdf4; border-color: #bbf7d0; }
+.t-circle.amber { background: #fffbeb; border-color: #fde68a; }
+.t-content { padding-top: 6px; flex: 1; }
+.t-phase { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink3); margin-bottom: 3px; }
+.t-title { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.t-items { list-style: none; }
+.t-items li { font-size: 13px; color: var(--ink3); padding: 3px 0; display: flex; gap: 7px; }
+.t-items li::before { content: '✓'; color: var(--accent3); }
+/* ─── TOC ─── */
+.toc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 40px;
+}
+.toc-title { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink3); margin-bottom: 14px; }
+.toc-list { list-style: none; columns: 2; gap: 20px; }
+.toc-list li { padding: 4px 0; break-inside: avoid; }
+.toc-list a { font-size: 13px; color: var(--accent); text-decoration: none; display: flex; gap: 8px; align-items: center; }
+.toc-list a:hover { text-decoration: underline; }
+.toc-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--ink3); }
+/* ─── PERSONA ─── */
+.persona-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+.persona-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+}
+.persona-avatar { font-size: 36px; margin-bottom: 10px; }
+.persona-name { font-size: 14px; font-weight: 700; color: var(--ink); }
+.persona-role { font-size: 12px; color: var(--ink3); margin-bottom: 12px; }
+.persona-goal { font-size: 12px; color: var(--ink2); padding: 8px 10px; background: var(--surface2); border-radius: 6px; margin-bottom: 8px; }
+.persona-pain { font-size: 12px; color: #991b1b; padding: 8px 10px; background: #fef2f2; border-radius: 6px; }
+/* scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-badge">📄 Product Requirements Document</div>
+  <h1>پلتفرم مقایسه اجاره<br><span>خودرو دبی</span></h1>
+  <div class="cover-sub">CarSearch.ae — Price Comparison Platform for Dubai Car Rental Market</div>
+  <div class="cover-meta">
+    <div class="meta-block"><div class="meta-key">نسخه</div><div class="meta-val">v1.0 — Phase 1</div></div>
+    <div class="meta-block"><div class="meta-key">تاریخ</div><div class="meta-val">مارس ۲۰۲۶</div></div>
+    <div class="meta-block"><div class="meta-key">وضعیت</div><div class="meta-val">Draft — For Review</div></div>
+    <div class="meta-block"><div class="meta-key">اولویت Phase 1</div><div class="meta-val">شرکت‌های رسمی اجاره</div></div>
+    <div class="meta-block"><div class="meta-key">مدل درآمد</div><div class="meta-val">CPA + Featured Listing</div></div>
+  </div>
+</div>
+
+<div class="doc">
+
+  <div class="toc">
+    <div class="toc-title">فهرست محتوا</div>
+    <ul class="toc-list">
+      <li><a href="#s1"><span class="toc-num">01</span> خلاصه اجرایی</a></li>
+      <li><a href="#s2"><span class="toc-num">02</span> پرسوناهای کاربری</a></li>
+      <li><a href="#s3"><span class="toc-num">03</span> User Stories</a></li>
+      <li><a href="#s4"><span class="toc-num">04</span> نیازمندی‌های فانکشنال</a></li>
+      <li><a href="#s5"><span class="toc-num">05</span> نیازمندی‌های غیرفانکشنال</a></li>
+      <li><a href="#s6"><span class="toc-num">06</span> مشخصات API</a></li>
+      <li><a href="#s7"><span class="toc-num">07</span> معیارهای موفقیت</a></li>
+      <li><a href="#s8"><span class="toc-num">08</span> Roadmap اجرایی</a></li>
+      <li><a href="#s9"><span class="toc-num">09</span> خارج از محدوده</a></li>
+      <li><a href="#s10"><span class="toc-num">10</span> وابستگی‌ها و ریسک‌ها</a></li>
+    </ul>
+  </div>
+
+  <!-- ── SECTION 1 ── -->
+  <div class="prd-section" id="s1">
+    <div class="sec-number">01</div>
+    <div class="sec-title">خلاصه اجرایی</div>
+
+    <div class="callout blue">
+      <div class="callout-icon">🎯</div>
+      <div><strong>مشکل:</strong> کاربران برای اجاره خودرو در دبی باید به صورت جداگانه وب‌سایت ۲۰۰+ شرکت مختلف را بررسی کنند. قیمت‌ها می‌توانند ۳۰–۶۰٪ تفاوت داشته باشند و هیچ ابزار مقایسه اختصاصی محلی وجود ندارد.</div>
+    </div>
+
+    <div class="callout green">
+      <div class="callout-icon">✅</div>
+      <div><strong>راه‌حل:</strong> یک پلتفرم وب که قیمت‌های Real-time شرکت‌های رسمی اجاره خودرو دبی را در یک صفحه نمایش می‌دهد. کاربر جستجو می‌کند، مقایسه می‌کند، و برای رزرو به سایت شرکت هدایت می‌شود.</div>
+    </div>
+
+    <p>هدف Phase 1 راه‌اندازی MVP با حداقل ۲۰ شرکت رسمی است. درآمد از مدل CPA (کمیسیون به ازای هر redirect موفق) و Featured Listing تأمین می‌شود.</p>
+
+    <table class="prd-table">
+      <thead><tr><th>بُعد</th><th>مشخصات</th></tr></thead>
+      <tbody>
+        <tr><td>نام محصول</td><td>CarSearch.ae (نام موقت)</td></tr>
+        <tr><td>نوع محصول</td><td>Web Platform (Desktop + Mobile PWA)</td></tr>
+        <tr><td>بازار هدف</td><td>دبی، امارات متحده عربی</td></tr>
+        <tr><td>کاربران هدف</td><td>توریست‌ها، expatها، ساکنین دبی نیازمند اجاره</td></tr>
+        <tr><td>مشتریان B2B</td><td>شرکت‌های رسمی اجاره خودرو دبی</td></tr>
+        <tr><td>مدل کسب‌وکار</td><td>CPA + Featured Listing + CPL (بعداً)</td></tr>
+        <tr><td>زبان‌های پشتیبانی</td><td>انگلیسی (اول)، عربی، فارسی (Phase 2)</td></tr>
+        <tr><td>موعد MVP</td><td>۳ ماه از کیک‌آف</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── SECTION 2 ── -->
+  <div class="prd-section" id="s2">
+    <div class="sec-number">02</div>
+    <div class="sec-title">پرسوناهای کاربری</div>
+
+    <div class="persona-grid">
+      <div class="persona-card">
+        <div class="persona-avatar">✈️</div>
+        <div class="persona-name">Marcus — توریست</div>
+        <div class="persona-role">آلمانی، ۳۴ ساله، ۱۰ روز در دبی</div>
+        <div class="persona-goal">🎯 می‌خواهد بدون دردسر یک SUV ارزان‌قیمت برای گشت دبی اجاره کند</div>
+        <div class="persona-pain">😤 نمی‌داند کدام شرکت مطمئن است و از مقایسه ۱۵ سایت خسته شده</div>
+      </div>
+      <div class="persona-card">
+        <div class="persona-avatar">💼</div>
+        <div class="persona-name">Priya — Expat</div>
+        <div class="persona-role">هندی، ۲۸ ساله، ۳ سال در دبی</div>
+        <div class="persona-goal">🎯 هر ماه یک خودرو برای سفر کاری نیاز دارد — به قیمت و اعتماد اهمیت می‌دهد</div>
+        <div class="persona-pain">😤 نرخ‌های ماهانه و هفتگی همیشه پنهان هستند</div>
+      </div>
+      <div class="persona-card">
+        <div class="persona-avatar">🏢</div>
+        <div class="persona-name">Budget UAE — B2B</div>
+        <div class="persona-role">شرکت اجاره رسمی دبی</div>
+        <div class="persona-goal">🎯 می‌خواهد مشتری‌های جدید بدون هزینه بازاریابی سنگین جذب کند</div>
+        <div class="persona-pain">😤 هزینه Google Ads خیلی بالاست و ROI مستقیم نیست</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 3 ── -->
+  <div class="prd-section" id="s3">
+    <div class="sec-number">03</div>
+    <div class="sec-title">User Stories</div>
+    <div class="sec-desc">به عنوان [نقش]، می‌خواهم [قابلیت] تا بتوانم [هدف]</div>
+
+    <div class="story-card">
+      <div class="story-label">👤 کاربر عادی — جستجو</div>
+      <div class="story-text">"به عنوان توریست، می‌خواهم با وارد کردن مکان و تاریخ، قیمت همه شرکت‌ها را یک‌جا ببینم تا ارزان‌ترین گزینه را انتخاب کنم."</div>
+      <div class="story-criteria">
+        <span>AC1: نتایج در کمتر از ۳ ثانیه نمایش داده شوند</span>
+        <span>AC2: حداقل ۱۰ شرکت در نتایج باشند</span>
+        <span>AC3: قیمت‌ها به AED نمایش داده شوند</span>
+        <span>AC4: Timestamp آخرین بروزرسانی نمایش داده شود</span>
+      </div>
+    </div>
+
+    <div class="story-card green">
+      <div class="story-label green">👤 کاربر عادی — فیلتر</div>
+      <div class="story-text">"به عنوان کاربر، می‌خواهم نتایج را بر اساس نوع خودرو، محدوده قیمت و نوع گیربکس فیلتر کنم تا گزینه‌های مناسب‌تری ببینم."</div>
+      <div class="story-criteria">
+        <span>AC1: فیلترها بلافاصله اعمال شوند (client-side)</span>
+        <span>AC2: تعداد نتایج بعد از فیلتر نمایش داده شود</span>
+        <span>AC3: فیلترها در URL ذخیره شوند (sharable link)</span>
+      </div>
+    </div>
+
+    <div class="story-card amber">
+      <div class="story-label amber">🏢 شرکت اجاره — داشبورد</div>
+      <div class="story-text">"به عنوان مدیر شرکت Budget UAE، می‌خواهم ببینم چند کاربر از طریق پلتفرم به سایت من کلیک کرده‌اند تا ROI را ارزیابی کنم."</div>
+      <div class="story-criteria">
+        <span>AC1: تعداد impression و click روزانه نمایش داده شود</span>
+        <span>AC2: داده‌های ۳۰ روز گذشته در چارت</span>
+        <span>AC3: Export گزارش به CSV</span>
+      </div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-label">👤 کاربر — رزرو</div>
+      <div class="story-text">"به عنوان کاربر، وقتی روی 'رزرو' کلیک می‌کنم، می‌خواهم به صفحه مستقیم رزرو شرکت منتقل شوم، نه صفحه اصلی آن‌ها."</div>
+      <div class="story-criteria">
+        <span>AC1: Deep link به صفحه رزرو با تاریخ‌های pre-filled</span>
+        <span>AC2: لینک در tab جدید باز شود</span>
+        <span>AC3: Click در analytics ثبت شود</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 4 ── -->
+  <div class="prd-section" id="s4">
+    <div class="sec-number">04</div>
+    <div class="sec-title">نیازمندی‌های فانکشنال</div>
+    <div class="sec-desc">اولویت‌بندی MoSCoW: Must / Should / Could / Won't (Phase 1)</div>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="fc-header">
+          <div class="fc-title">🔍 جستجو و نتایج</div>
+          <span class="priority-tag p-must">MUST</span>
+        </div>
+        <ul class="fc-items">
+          <li>جستجو بر اساس مکان، تاریخ شروع/پایان</li>
+          <li>نمایش حداقل ۲۰ شرکت در نتایج</li>
+          <li>مرتب‌سازی: قیمت، امتیاز، ارتباط</li>
+          <li>فیلتر: قیمت، نوع، گیربکس، شرکت</li>
+          <li>نمایش timestamp آخرین بروزرسانی</li>
+          <li>لینک رزرو به سایت شرکت</li>
+        </ul>
+      </div>
+      <div class="feature-card">
+        <div class="fc-header">
+          <div class="fc-title">🏢 اطلاعات شرکت‌ها</div>
+          <span class="priority-tag p-must">MUST</span>
+        </div>
+        <ul class="fc-items">
+          <li>صفحه پروفایل هر شرکت</li>
+          <li>لوگو، آدرس، تلفن، ساعات کاری</li>
+          <li>موقعیت روی نقشه</li>
+          <li>امتیاز و تعداد نظرات</li>
+          <li>لیست خودروهای موجود شرکت</li>
+        </ul>
+      </div>
+      <div class="feature-card">
+        <div class="fc-header">
+          <div class="fc-title">📊 داشبورد شرکت‌ها (B2B)</div>
+          <span class="priority-tag p-should">SHOULD</span>
+        </div>
+        <ul class="fc-items">
+          <li>ورود امن با JWT</li>
+          <li>نمایش impression و click</li>
+          <li>مدیریت موجودی خودروها</li>
+          <li>ویرایش قیمت‌ها به صورت دستی</li>
+          <li>گزارش هفتگی / ماهانه</li>
+        </ul>
+      </div>
+      <div class="feature-card">
+        <div class="fc-header">
+          <div class="fc-title">🌍 چندزبانه / SEO</div>
+          <span class="priority-tag p-should">SHOULD</span>
+        </div>
+        <ul class="fc-items">
+          <li>انگلیسی کامل در Phase 1</li>
+          <li>صفحات SEO: "car rental dubai airport"</li>
+          <li>Sitemap.xml اتوماتیک</li>
+          <li>Schema.org markup برای خودروها</li>
+          <li>Open Graph tags</li>
+        </ul>
+      </div>
+      <div class="feature-card">
+        <div class="fc-header">
+          <div class="fc-title">❤️ فهرست علاقه‌مندی</div>
+          <span class="priority-tag p-could">COULD</span>
+        </div>
+        <ul class="fc-items">
+          <li>ذخیره خودروهای مورد علاقه (localStorage)</li>
+          <li>مقایسه ۲-۳ خودرو کنار هم</li>
+          <li>اشتراک‌گذاری لینک مقایسه</li>
+        </ul>
+      </div>
+      <div class="feature-card">
+        <div class="fc-header">
+          <div class="fc-title">🔔 اعلان قیمت</div>
+          <span class="priority-tag p-wont">WON'T (P1)</span>
+        </div>
+        <ul class="fc-items">
+          <li>ایمیل هنگام کاهش قیمت</li>
+          <li>Push Notification موبایل</li>
+          <li>تاریخچه قیمت / نمودار قیمت</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout amber">
+      <div class="callout-icon">⚙️</div>
+      <div><strong>مهم — موتور جمع‌آوری داده:</strong> در Phase 1 اطلاعات خودروها و قیمت‌ها از ترکیب سه منبع جمع‌آوری می‌شود: (۱) API رسمی شرکت‌های بزرگ مثل Hertz و Avis، (۲) Web Scraping با Playwright برای شرکت‌های بدون API، (۳) ورود دستی توسط شرکت از طریق داشبورد.</div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 5 ── -->
+  <div class="prd-section" id="s5">
+    <div class="sec-number">05</div>
+    <div class="sec-title">نیازمندی‌های غیرفانکشنال</div>
+
+    <table class="prd-table">
+      <thead>
+        <tr>
+          <th>دسته</th>
+          <th>معیار</th>
+          <th>هدف</th>
+          <th>اندازه‌گیری</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>⚡ عملکرد</td>
+          <td>زمان بارگذاری صفحه اصلی</td>
+          <td>زیر ۲ ثانیه (LCP)</td>
+          <td>Google Lighthouse</td>
+        </tr>
+        <tr>
+          <td>⚡ عملکرد</td>
+          <td>زمان نمایش نتایج جستجو</td>
+          <td>زیر ۳ ثانیه (با cache)</td>
+          <td>APM monitoring</td>
+        </tr>
+        <tr>
+          <td>🔄 به‌روزرسانی</td>
+          <td>تازگی قیمت‌ها</td>
+          <td>حداکثر ۱۵ دقیقه تأخیر</td>
+          <td>Scraper logs</td>
+        </tr>
+        <tr>
+          <td>🟢 دسترس‌پذیری</td>
+          <td>Uptime ماهانه</td>
+          <td>۹۹.۵٪+</td>
+          <td>UptimeRobot</td>
+        </tr>
+        <tr>
+          <td>📱 موبایل</td>
+          <td>Responsive breakpoints</td>
+          <td>320px – 1920px</td>
+          <td>BrowserStack</td>
+        </tr>
+        <tr>
+          <td>🔒 امنیت</td>
+          <td>HTTPS اجباری</td>
+          <td>۱۰۰٪</td>
+          <td>SSL Labs A+</td>
+        </tr>
+        <tr>
+          <td>🔒 امنیت</td>
+          <td>Rate limiting API</td>
+          <td>۱۰۰ req/min per IP</td>
+          <td>Nginx / Cloudflare</td>
+        </tr>
+        <tr>
+          <td>♿ دسترسی</td>
+          <td>WCAG 2.1 AA</td>
+          <td>حداقل گریدA</td>
+          <td>axe-core audit</td>
+        </tr>
+        <tr>
+          <td>🌐 SEO</td>
+          <td>Core Web Vitals</td>
+          <td>همه سبز</td>
+          <td>PageSpeed Insights</td>
+        </tr>
+        <tr>
+          <td>📊 قابلیت مقیاس</td>
+          <td>همزمان کاربران</td>
+          <td>۵۰۰+ در زمان پیک</td>
+          <td>Load testing (k6)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── SECTION 6 ── -->
+  <div class="prd-section" id="s6">
+    <div class="sec-number">06</div>
+    <div class="sec-title">مشخصات API (اصلی)</div>
+    <div class="sec-desc">Endpoints اصلی که Frontend با آن‌ها کار می‌کند</div>
+
+    <div class="api-block">
+      <div class="api-header">
+        <span class="method m-get">GET</span>
+        <span class="endpoint-path">/api/v1/search</span>
+        <span class="endpoint-desc">جستجوی خودرو بر اساس پارامترها</span>
+      </div>
+      <div class="api-body">
+<span class="ac">// Query Parameters:</span>
+<span class="ak">location</span>: <span class="as">"DXB"</span>  <span class="ac">// IATA code یا نام منطقه</span>
+<span class="ak">pickup_date</span>: <span class="as">"2025-05-15"</span>
+<span class="ak">return_date</span>: <span class="as">"2025-05-22"</span>
+<span class="ak">category</span>: <span class="as">"economy|sedan|suv|luxury"</span>  <span class="ac">// optional</span>
+<span class="ak">max_price</span>: <span class="an">500</span>  <span class="ac">// AED per day, optional</span>
+<span class="ak">transmission</span>: <span class="as">"auto|manual"</span>  <span class="ac">// optional</span>
+<span class="ak">sort</span>: <span class="as">"price_asc|price_desc|rating"</span>
+<span class="ak">page</span>: <span class="an">1</span>, <span class="ak">limit</span>: <span class="an">20</span>
+
+<span class="ac">// Response: { results: Vehicle[], total: number, meta: SearchMeta }</span>
+      </div>
+    </div>
+
+    <div class="api-block">
+      <div class="api-header">
+        <span class="method m-get">GET</span>
+        <span class="endpoint-path">/api/v1/vehicles/:id</span>
+        <span class="endpoint-desc">جزئیات یک خودرو</span>
+      </div>
+      <div class="api-body">
+<span class="ac">// Response:</span>
+{
+  <span class="ak">id</span>: <span class="as">"vhc_abc123"</span>,
+  <span class="ak">make</span>: <span class="as">"Toyota"</span>, <span class="ak">model</span>: <span class="as">"Camry"</span>, <span class="ak">year</span>: <span class="an">2024</span>,
+  <span class="ak">category</span>: <span class="as">"sedan"</span>,
+  <span class="ak">price_per_day</span>: <span class="an">120</span>, <span class="ak">currency</span>: <span class="as">"AED"</span>,
+  <span class="ak">availability</span>: <span class="av">true</span>,
+  <span class="ak">price_fetched_at</span>: <span class="as">"2025-05-10T14:23:00Z"</span>,
+  <span class="ak">company</span>: { <span class="ak">id</span>, <span class="ak">name</span>, <span class="ak">logo_url</span>, <span class="ak">rating</span> },
+  <span class="ak">booking_url</span>: <span class="as">"https://budget.ae/book?car=camry&from=..."</span>
+}
+      </div>
+    </div>
+
+    <div class="api-block">
+      <div class="api-header">
+        <span class="method m-post">POST</span>
+        <span class="endpoint-path">/api/v1/track/click</span>
+        <span class="endpoint-desc">ثبت کلیک کاربر روی دکمه رزرو (برای CPA)</span>
+      </div>
+      <div class="api-body">
+<span class="ac">// Request Body:</span>
+{
+  <span class="ak">vehicle_id</span>: <span class="as">"vhc_abc123"</span>,
+  <span class="ak">company_id</span>: <span class="as">"cmp_budget_uae"</span>,
+  <span class="ak">session_id</span>: <span class="as">"sess_xyz789"</span>,
+  <span class="ak">search_params</span>: { <span class="ak">from</span>, <span class="ak">to</span>, <span class="ak">location</span> },
+  <span class="ak">source</span>: <span class="as">"search_results|detail_page"</span>
+}
+<span class="ac">// Response: { tracking_id, redirect_url }</span>
+      </div>
+    </div>
+
+    <div class="api-block">
+      <div class="api-header">
+        <span class="method m-get">GET</span>
+        <span class="endpoint-path">/api/v1/companies/:id/stats</span>
+        <span class="endpoint-desc">آمار برای داشبورد شرکت — نیاز به Auth</span>
+      </div>
+      <div class="api-body">
+<span class="ac">// Headers: Authorization: Bearer {company_jwt}</span>
+<span class="ac">// Query: from=2025-05-01&to=2025-05-31&granularity=daily</span>
+
+<span class="ac">// Response:</span>
+{
+  <span class="ak">impressions</span>: <span class="an">2481</span>,
+  <span class="ak">clicks</span>: <span class="an">342</span>,
+  <span class="ak">ctr</span>: <span class="an">0.138</span>,
+  <span class="ak">estimated_commission_aed</span>: <span class="an">840</span>,
+  <span class="ak">daily_breakdown</span>: [{ <span class="ak">date</span>, <span class="ak">impressions</span>, <span class="ak">clicks</span> }, ...]
+}
+      </div>
+    </div>
+
+    <div class="api-block">
+      <div class="api-header">
+        <span class="method m-post">POST</span>
+        <span class="endpoint-path">/api/v1/companies/:id/inventory</span>
+        <span class="endpoint-desc">بروزرسانی موجودی / قیمت توسط شرکت — نیاز به Auth</span>
+      </div>
+      <div class="api-body">
+<span class="ac">// Request Body (array of vehicles to update):</span>
+{
+  <span class="ak">vehicles</span>: [
+    {
+      <span class="ak">vehicle_id</span>: <span class="as">"vhc_abc123"</span>,
+      <span class="ak">price_per_day</span>: <span class="an">115</span>,
+      <span class="ak">available_from</span>: <span class="as">"2025-05-15"</span>,
+      <span class="ak">available_to</span>: <span class="as">"2025-06-30"</span>,
+      <span class="ak">is_available</span>: <span class="av">true</span>
+    }
+  ]
+}
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 7 ── -->
+  <div class="prd-section" id="s7">
+    <div class="sec-number">07</div>
+    <div class="sec-title">معیارهای موفقیت و KPIs</div>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <div class="metric-val">۲۰+</div>
+        <div class="metric-name">شرکت عضو در روز اول لانچ</div>
+        <div class="metric-target">هدف ماه ۳: ۵۰+ شرکت</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">۵۰۰+</div>
+        <div class="metric-name">خودرو در دیتابیس ماه اول</div>
+        <div class="metric-target">هدف ماه ۶: ۲,۰۰۰+ خودرو</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">&lt; ۱۵%</div>
+        <div class="metric-name">Bounce Rate صفحه نتایج</div>
+        <div class="metric-target">اندازه‌گیری: GA4</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">۵%+</div>
+        <div class="metric-name">CTR (نتیجه به کلیک رزرو)</div>
+        <div class="metric-target">هدف ماه ۶: ۸٪+</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">AED 10K</div>
+        <div class="metric-name">درآمد CPA ماهانه ماه ۶</div>
+        <div class="metric-target">هدف ماه ۱۲: AED 60K+</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">4.0+</div>
+        <div class="metric-name">App Store / Play Store rating (PWA)</div>
+        <div class="metric-target">اندازه‌گیری: نظرات کاربران</div>
+      </div>
+    </div>
+
+    <table class="prd-table">
+      <thead>
+        <tr>
+          <th>KPI</th>
+          <th>ماه ۱</th>
+          <th>ماه ۳</th>
+          <th>ماه ۶</th>
+          <th>ماه ۱۲</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>بازدید ماهانه</td><td>۵۰۰</td><td>۵,۰۰۰</td><td>۳۰,۰۰۰</td><td>۱۵۰,۰۰۰</td></tr>
+        <tr><td>شرکت‌های عضو</td><td>۱۰</td><td>۳۵</td><td>۸۰</td><td>۱۵۰+</td></tr>
+        <tr><td>تعداد خودرو</td><td>۲۰۰</td><td>۸۰۰</td><td>۲,۵۰۰</td><td>۸,۰۰۰</td></tr>
+        <tr><td>درآمد ماهانه (AED)</td><td>۱K</td><td>۸K</td><td>۴۵K</td><td>۱۵۰K</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── SECTION 8 ── -->
+  <div class="prd-section" id="s8">
+    <div class="sec-number">08</div>
+    <div class="sec-title">Roadmap اجرایی</div>
+
+    <div class="timeline-item">
+      <div class="t-circle blue">🏗️</div>
+      <div class="t-content">
+        <div class="t-phase">Phase 1 — هفته ۱ تا ۱۲</div>
+        <div class="t-title">MVP — جستجو + نمایش + Redirect</div>
+        <ul class="t-items">
+          <li>راه‌اندازی محیط توسعه (Docker, DB, CI/CD)</li>
+          <li>اتصال به API شرکت‌های بزرگ (Hertz, Avis, Budget)</li>
+          <li>Web Scraper برای ۱۰ شرکت محلی</li>
+          <li>Frontend: صفحه اصلی + جستجو + نتایج</li>
+          <li>صفحه جزئیات خودرو + دکمه رزرو</li>
+          <li>Click tracking برای CPA</li>
+          <li>Domain + SSL + Deploy</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="t-circle green">📈</div>
+      <div class="t-content">
+        <div class="t-phase">Phase 2 — هفته ۱۳ تا ۲۴</div>
+        <div class="t-title">رشد — SEO + داشبورد شرکت‌ها</div>
+        <ul class="t-items">
+          <li>داشبورد B2B برای شرکت‌ها</li>
+          <li>صفحات SEO: هر نوع خودرو × هر منطقه دبی</li>
+          <li>سیستم نظردهی کاربران</li>
+          <li>نقشه مکان شرکت‌ها (Mapbox)</li>
+          <li>زبان عربی + فارسی (i18n)</li>
+          <li>PWA برای موبایل</li>
+          <li>A/B testing روی صفحه نتایج</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="t-circle amber">💰</div>
+      <div class="t-content">
+        <div class="t-phase">Phase 3 — ماه ۷ به بعد</div>
+        <div class="t-title">درآمدزایی پیشرفته + رزرو مستقیم</div>
+        <ul class="t-items">
+          <li>Payment gateway (Network International)</li>
+          <li>رزرو مستقیم از پلتفرم (بدون redirect)</li>
+          <li>بیمه و Add-on (GPS, child seat)</li>
+          <li>API برای آژانس‌های سفری</li>
+          <li>توسعه به ابوظبی و شارجه</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 9 ── -->
+  <div class="prd-section" id="s9">
+    <div class="sec-number">09</div>
+    <div class="sec-title">خارج از محدوده Phase 1</div>
+
+    <div class="callout red">
+      <div class="callout-icon">🚫</div>
+      <div>
+        <strong>موارد زیر در Phase 1 پیاده‌سازی نمی‌شوند:</strong><br><br>
+        <strong>P2P اجاره:</strong> افراد عادی برای اجاره خودرو شخصی — این Turo است. ما شرکت‌های رسمی هستیم.<br><br>
+        <strong>رزرو مستقیم (در-پلتفرم):</strong> نیاز به Payment gateway، بیمه‌نامه، و توافق‌نامه حقوقی پیچیده دارد.<br><br>
+        <strong>اپلیکیشن Native (iOS/Android):</strong> PWA کافیست برای Phase 1 — هزینه توسعه native توجیه ندارد.<br><br>
+        <strong>ابوظبی / شارجه:</strong> تمرکز کامل روی دبی تا رسیدن به product-market fit.<br><br>
+        <strong>چت با شرکت‌ها:</strong> پیچیدگی عملیاتی زیاد — redirect مستقیم کافیست.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 10 ── -->
+  <div class="prd-section" id="s10">
+    <div class="sec-number">10</div>
+    <div class="sec-title">وابستگی‌ها و ریسک‌های کلیدی</div>
+
+    <table class="prd-table">
+      <thead>
+        <tr>
+          <th>ریسک</th>
+          <th>احتمال</th>
+          <th>تأثیر</th>
+          <th>اقدام پیشگیرانه</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>شرکت‌ها API مستقیم نمی‌دهند</td>
+          <td>🔴 بالا</td>
+          <td>متوسط</td>
+          <td>Scraping + Manual Dashboard به عنوان fallback</td>
+        </tr>
+        <tr>
+          <td>Scraper توسط سایت‌ها block می‌شود</td>
+          <td>🟡 متوسط</td>
+          <td>متوسط</td>
+          <td>Proxy rotation + ترجیح API رسمی + مذاکره مستقیم</td>
+        </tr>
+        <tr>
+          <td>قیمت‌های نادرست نمایش داده شود</td>
+          <td>🟡 متوسط</td>
+          <td>🔴 بالا</td>
+          <td>Timestamp + disclaimer + validation rules در DB</td>
+        </tr>
+        <tr>
+          <td>جذب شرکت‌ها طول بکشد</td>
+          <td>🟡 متوسط</td>
+          <td>بالا</td>
+          <td>شروع با ۳ ماه رایگان + داشبورد analytics</td>
+        </tr>
+        <tr>
+          <td>ثبت شرکت (LLC) در دبی</td>
+          <td>🟢 پایین</td>
+          <td>پایین</td>
+          <td>IFZA یا DMCC Free Zone — ساده و سریع</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout green">
+      <div class="callout-icon">✅</div>
+      <div><strong>تعریف "Done" برای MVP:</strong> حداقل ۲۰ شرکت فعال در سایت، کاربر می‌تواند جستجو کند، نتایج مشاهده کند، و با کلیک به صفحه رزرو شرکت منتقل شود. Click tracking کار می‌کند. سایت روی HTTPS در production است.</div>
+    </div>
+  </div>
+
+  <div style="border-top: 1px solid var(--border); padding-top: 24px; text-align:center; font-size:12px; color:var(--ink3)">
+    PRD v1.0 — Dubai CarSearch Platform · مارس ۲۰۲۶ · Draft for Review
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مستندات پروژه - مقایسه اجاره خودرو دبی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2236;
+    --border: #1e2d45;
+    --accent: #f59e0b;
+    --accent2: #3b82f6;
+    --accent3: #10b981;
+    --danger: #ef4444;
+    --text: #e2e8f0;
+    --text-muted: #64748b;
+    --text-dim: #94a3b8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: linear-gradient(135deg, #0f1923 0%, #1a2840 50%, #0f1923 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 40px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(245,158,11,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(59,130,246,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--accent);
+    border: 1px solid rgba(245,158,11,0.3);
+    background: rgba(245,158,11,0.08);
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #f59e0b 0%, #fcd34d 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  header p {
+    color: var(--text-dim);
+    font-size: 15px;
+    max-width: 600px;
+  }
+  .header-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+  .meta-item .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent3);
+    flex-shrink: 0;
+  }
+  .meta-item .dot.blue { background: var(--accent2); }
+  .meta-item .dot.amber { background: var(--accent); }
+
+  /* ─── NAV TABS ─── */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    padding: 16px 40px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .tab-btn {
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: all 0.2s;
+    background: transparent;
+    color: var(--text-muted);
+  }
+  .tab-btn:hover { background: var(--surface2); color: var(--text-dim); }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #000;
+    font-weight: 700;
+  }
+
+  /* ─── CONTENT ─── */
+  .content { padding: 40px; max-width: 960px; margin: 0 auto; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0.4;
+  }
+  .card.blue::before { background: linear-gradient(90deg, transparent, var(--accent2), transparent); }
+  .card.green::before { background: linear-gradient(90deg, transparent, var(--accent3), transparent); }
+  .card.red::before { background: linear-gradient(90deg, transparent, var(--danger), transparent); }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-title .icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    background: rgba(245,158,11,0.12);
+    flex-shrink: 0;
+  }
+  .card-title .icon.blue { background: rgba(59,130,246,0.12); }
+  .card-title .icon.green { background: rgba(16,185,129,0.12); }
+  .card-title .icon.red { background: rgba(239,68,68,0.12); }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    margin-bottom: 32px;
+  }
+  .section-header h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .section-header p {
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  /* ─── TABLE ─── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th {
+    text-align: right;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(30,45,69,0.5);
+    color: var(--text-dim);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  td:first-child { color: var(--text); font-weight: 500; }
+
+  /* ─── BADGE ─── */
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .badge-amber { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.25); }
+  .badge-blue { background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.25); }
+  .badge-green { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.25); }
+  .badge-red { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.25); }
+
+  /* ─── LIST ─── */
+  .check-list { list-style: none; }
+  .check-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(30,45,69,0.4);
+    font-size: 14px;
+    color: var(--text-dim);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list li::before {
+    content: '✓';
+    color: var(--accent3);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ─── GRID ─── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+  /* ─── STAT CARD ─── */
+  .stat-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .stat-value {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* ─── FLOW ─── */
+  .flow {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .flow-step {
+    flex: 1;
+    min-width: 140px;
+    text-align: center;
+    padding: 16px 12px;
+    position: relative;
+  }
+  .flow-step:not(:last-child)::after {
+    content: '←';
+    position: absolute;
+    left: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 18px;
+  }
+  .flow-circle {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin: 0 auto 10px;
+  }
+  .flow-title { font-size: 13px; font-weight: 600; color: var(--text); }
+  .flow-desc { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+  /* ─── TECH STACK ITEM ─── */
+  .tech-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: border-color 0.2s;
+  }
+  .tech-item:hover { border-color: var(--accent2); }
+  .tech-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent2), #6366f1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .tech-name { font-size: 14px; font-weight: 600; color: var(--text); }
+  .tech-desc { font-size: 12px; color: var(--text-muted); }
+  .tech-why {
+    margin-right: auto;
+    font-size: 12px;
+    color: var(--accent2);
+    background: rgba(59,130,246,0.1);
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  /* ─── PHASE TIMELINE ─── */
+  .phase { padding: 0 0 28px 28px; border-right: 2px solid var(--border); margin-right: 16px; position: relative; }
+  .phase::before {
+    content: '';
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    position: absolute;
+    right: -7px; top: 4px;
+    border: 2px solid var(--bg);
+  }
+  .phase.phase2::before { background: var(--accent2); }
+  .phase.phase3::before { background: var(--accent3); }
+  .phase-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .phase-label.amber { color: var(--accent); }
+  .phase-label.blue { color: var(--accent2); }
+  .phase-label.green { color: var(--accent3); }
+  .phase h3 { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+  .phase p { font-size: 13px; color: var(--text-muted); }
+
+  /* ─── ARCHITECTURE LAYERS ─── */
+  .arch-layer {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .arch-layer-header {
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .arch-layer-header.frontend { background: rgba(245,158,11,0.12); color: #fbbf24; }
+  .arch-layer-header.backend { background: rgba(59,130,246,0.12); color: #60a5fa; }
+  .arch-layer-header.data { background: rgba(16,185,129,0.12); color: #34d399; }
+  .arch-layer-header.infra { background: rgba(139,92,246,0.12); color: #a78bfa; }
+  .arch-layer-body {
+    padding: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .arch-chip {
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+
+  /* ─── REVENUE MODEL ─── */
+  .revenue-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(30,45,69,0.5);
+  }
+  .revenue-item:last-child { border-bottom: none; }
+  .revenue-name { font-size: 14px; font-weight: 600; color: var(--text); }
+  .revenue-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .revenue-amount { font-size: 16px; font-weight: 800; color: var(--accent3); text-align: left; }
+  .revenue-period { font-size: 11px; color: var(--text-muted); text-align: left; }
+
+  /* ─── RISK ─── */
+  .risk-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(30,45,69,0.4);
+  }
+  .risk-row:last-child { border-bottom: none; }
+  .risk-level {
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .risk-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .risk-mitigation { font-size: 12px; color: var(--text-muted); }
+
+  /* ─── API AGGREGATION ─── */
+  .api-box {
+    background: #0d1520;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: #a0c4ff;
+    line-height: 1.8;
+    overflow-x: auto;
+  }
+  .api-comment { color: #4a6741; }
+  .api-key { color: #fbbf24; }
+  .api-value { color: #86efac; }
+  .api-string { color: #f9a8d4; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  @media (max-width: 640px) {
+    header { padding: 32px 20px 28px; }
+    .tabs { padding: 12px 16px; }
+    .content { padding: 24px 16px; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-tag">🚗 DUBAI CARENTAL DOCS v1.0</div>
+  <h1>مستندات پروژه مقایسه اجاره خودرو دبی</h1>
+  <p>تحلیل کامل مدل کسب‌وکار، معماری فنی و برنامه درآمدزایی برای پلتفرم مقایسه قیمت شرکت‌های رسمی اجاره خودرو در دبی</p>
+  <div class="header-meta">
+    <span class="meta-item"><span class="dot amber"></span>مدل: Price Comparison (مثل Kayak)</span>
+    <span class="meta-item"><span class="dot blue"></span>بازار: دبی، امارات</span>
+    <span class="meta-item"><span class="dot green"></span>Phase 1: شرکت‌های رسمی اجاره</span>
+    <span class="meta-item"><span class="dot amber"></span>تهیه: مارس ۲۰۲۶</span>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" onclick="showTab('market')">📊 بازار دبی</button>
+  <button class="tab-btn" onclick="showTab('revenue')">💰 درآمدزایی</button>
+  <button class="tab-btn" onclick="showTab('tech')">⚙️ معماری فنی</button>
+  <button class="tab-btn" onclick="showTab('stack')">🛠️ Tech Stack</button>
+  <button class="tab-btn" onclick="showTab('dataflow')">🔄 جریان داده</button>
+  <button class="tab-btn" onclick="showTab('roadmap')">🗺️ Roadmap</button>
+  <button class="tab-btn" onclick="showTab('risks')">⚠️ ریسک‌ها</button>
+</nav>
+
+<div class="content">
+
+  <!-- ══════════════ MARKET ══════════════ -->
+  <div id="tab-market" class="section active">
+    <div class="section-header">
+      <h2>📊 تحلیل بازار دبی</h2>
+      <p>چرا دبی یک بازار ایده‌آل برای این پلتفرم است</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="stat-card">
+        <div class="stat-value">$2.1B</div>
+        <div class="stat-label">ارزش بازار اجاره خودرو خاورمیانه ۲۰۲۵</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">17M+</div>
+        <div class="stat-label">توریست سالانه دبی</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">200+</div>
+        <div class="stat-label">شرکت رسمی اجاره خودرو فعال در دبی</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px">
+      <div class="card-title"><span class="icon">🎯</span> چرا این ایده در دبی کار می‌کند</div>
+      <ul class="check-list">
+        <li>قیمت‌ها بین شرکت‌های مختلف تفاوت ۳۰ تا ۶۰٪ دارند — کاربر انگیزه دارد مقایسه کند</li>
+        <li>میلیون‌ها توریست که نه وقت تحقیق دارند نه آشنایی با بازار محلی</li>
+        <li>Expatها (۸۹٪ جمعیت) برای سفرهای کاری مرتباً نیاز به اجاره دارند</li>
+        <li>هنوز یک پلتفرم مقایسه قوی اختصاصی دبی وجود ندارد</li>
+        <li>SEO دبی در حوزه car rental رقابت نسبتاً کمی دارد</li>
+        <li>بیشتر شرکت‌ها هنوز بر روی Booking.com یا رزرو مستقیم متکی هستند</li>
+      </ul>
+    </div>
+
+    <div class="card blue">
+      <div class="card-title"><span class="icon blue">🏢</span> رقبای اصلی فعلی</div>
+      <table>
+        <thead>
+          <tr>
+            <th>رقیب</th>
+            <th>ضعف اصلی</th>
+            <th>فرصت برای شما</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Kayak / Skyscanner</td>
+            <td>بین‌المللی، دبی اولویت نیست</td>
+            <td>تمرکز محلی، شرکت‌های کوچک‌تر دبی</td>
+          </tr>
+          <tr>
+            <td>Rentalcars.com</td>
+            <td>UX قدیمی، فارسی/عربی نیست</td>
+            <td>چند زبانه بودن، multilingual SEO</td>
+          </tr>
+          <tr>
+            <td>Dubicars</td>
+            <td>فروش خودرو، اجاره ثانویه است</td>
+            <td>تخصصی بودن = اعتماد بیشتر</td>
+          </tr>
+          <tr>
+            <td>Dubizzle</td>
+            <td>Classifieds، نه پلتفرم مقایسه</td>
+            <td>جستجوی ساختاریافته + فیلترهای دقیق</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card green">
+      <div class="card-title"><span class="icon green">👥</span> سگمنت‌های کاربری اولین فاز</div>
+      <div class="grid-2">
+        <div>
+          <div style="font-size:13px; font-weight:700; color:var(--text); margin-bottom:8px">🌍 توریست‌ها (اولویت اول)</div>
+          <ul class="check-list">
+            <li>فرودگاه-محور: نیاز به خودرو در فرودگاه دبی</li>
+            <li>می‌خواهند فوری و مطمئن رزرو کنند</li>
+            <li>زبان انگلیسی اولویت</li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:13px; font-weight:700; color:var(--text); margin-bottom:8px">💼 کارمندان و Expat‌ها</div>
+          <ul class="check-list">
+            <li>اجاره هفتگی و ماهانه</li>
+            <li>اولویت قیمت و قابلیت اطمینان</li>
+            <li>فارسی، عربی، اردو مهم</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ REVENUE ══════════════ -->
+  <div id="tab-revenue" class="section">
+    <div class="section-header">
+      <h2>💰 مدل درآمدزایی</h2>
+      <p>چهار لایه درآمد مکمل هم — از ساده‌ترین شروع کنید</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">📈</span> لایه‌های درآمدی (اولویت‌بندی شده)</div>
+      <div class="revenue-item">
+        <div>
+          <div class="revenue-name">🥇 کمیسیون CPA (Cost Per Acquisition)</div>
+          <div class="revenue-desc">شرکت اجاره به ازای هر رزرو موفق از طریق پلتفرم شما پرداخت می‌کند</div>
+          <div style="margin-top:6px"><span class="badge badge-green">اولویت ۱ — شروع کنید</span></div>
+        </div>
+        <div>
+          <div class="revenue-amount">AED 15–60</div>
+          <div class="revenue-period">به ازای هر رزرو</div>
+        </div>
+      </div>
+      <div class="revenue-item">
+        <div>
+          <div class="revenue-name">🥈 اشتراک ماهانه شرکت‌ها (Featured Listing)</div>
+          <div class="revenue-desc">شرکت‌ها برای نمایش در صدر نتایج و لوگو پرداخت می‌کنند</div>
+          <div style="margin-top:6px"><span class="badge badge-amber">اولویت ۲ — بعد از ۵۰+ شرکت</span></div>
+        </div>
+        <div>
+          <div class="revenue-amount">AED 500–2000</div>
+          <div class="revenue-period">ماهانه / شرکت</div>
+        </div>
+      </div>
+      <div class="revenue-item">
+        <div>
+          <div class="revenue-name">🥉 CPL — فروش Lead به شرکت‌ها</div>
+          <div class="revenue-desc">اطلاعات جستجوی کاربر (تاریخ، نوع خودرو) را به صورت lead بفروشید</div>
+          <div style="margin-top:6px"><span class="badge badge-blue">اولویت ۳ — با ترافیک کافی</span></div>
+        </div>
+        <div>
+          <div class="revenue-amount">AED 5–20</div>
+          <div class="revenue-period">به ازای هر lead</div>
+        </div>
+      </div>
+      <div class="revenue-item">
+        <div>
+          <div class="revenue-name">🏅 Insurance Add-on (بیمه یا Extras)</div>
+          <div class="revenue-desc">هنگام رزرو، بیمه یا GPS، child seat بفروشید از طریق پارتنر</div>
+          <div style="margin-top:6px"><span class="badge badge-red">اولویت ۴ — Phase 2</span></div>
+        </div>
+        <div>
+          <div class="revenue-amount">AED 20–80</div>
+          <div class="revenue-period">به ازای هر بیمه فروخته</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card green">
+      <div class="card-title"><span class="icon green">🧮</span> تخمین درآمد ماهانه (سناریو محافظه‌کارانه)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>ماه</th>
+            <th>بازدید ماهانه</th>
+            <th>رزرو از سایت</th>
+            <th>درآمد تخمینی</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>ماه ۱-۳</td><td>500–2,000</td><td>20–80</td><td><span class="badge badge-amber">AED 1K–5K</span></td></tr>
+          <tr><td>ماه ۴-۶</td><td>5,000–15,000</td><td>200–600</td><td><span class="badge badge-blue">AED 10K–30K</span></td></tr>
+          <tr><td>ماه ۷-۱۲</td><td>30,000+</td><td>1,200+</td><td><span class="badge badge-green">AED 60K+</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card blue">
+      <div class="card-title"><span class="icon blue">🤝</span> استراتژی جذب اولین شرکت‌ها</div>
+      <ul class="check-list">
+        <li>مستقیم با ۱۰-۲۰ شرکت متوسط تماس بگیرید (نه Hertz و Avis اول) — آن‌ها انعطاف بیشتری دارند</li>
+        <li>مدل رایگان برای ۳ ماه اول + CPA از ماه چهارم — ریسک صفر برای آن‌ها</li>
+        <li>به آن‌ها Dashboard بدهید تا click و lead خود را ببینند</li>
+        <li>شرکت‌های فرودگاه DXB اولویت بالاتری دارند</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══════════════ TECH ARCHITECTURE ══════════════ -->
+  <div id="tab-tech" class="section">
+    <div class="section-header">
+      <h2>⚙️ معماری فنی کلی</h2>
+      <p>معماری سیستم از لایه UI تا دیتابیس</p>
+    </div>
+
+    <div class="arch-layer">
+      <div class="arch-layer-header frontend">🖥️ لایه Frontend (کاربر)</div>
+      <div class="arch-layer-body">
+        <span class="arch-chip">Next.js 14 (App Router)</span>
+        <span class="arch-chip">TypeScript</span>
+        <span class="arch-chip">Tailwind CSS</span>
+        <span class="arch-chip">Tanstack Query</span>
+        <span class="arch-chip">Zustand</span>
+        <span class="arch-chip">i18next (AR/EN/FA)</span>
+        <span class="arch-chip">Mapbox GL</span>
+      </div>
+    </div>
+
+    <div class="arch-layer">
+      <div class="arch-layer-header backend">⚙️ لایه Backend (API Gateway + Services)</div>
+      <div class="arch-layer-body">
+        <span class="arch-chip">Node.js + NestJS</span>
+        <span class="arch-chip">REST API + GraphQL</span>
+        <span class="arch-chip">Bull Queue (Redis)</span>
+        <span class="arch-chip">Cron Jobs</span>
+        <span class="arch-chip">Webhook Handler</span>
+        <span class="arch-chip">JWT Auth</span>
+      </div>
+    </div>
+
+    <div class="arch-layer">
+      <div class="arch-layer-header data">🗄️ لایه Data</div>
+      <div class="arch-layer-body">
+        <span class="arch-chip">PostgreSQL (main DB)</span>
+        <span class="arch-chip">Redis (cache + queue)</span>
+        <span class="arch-chip">Elasticsearch (جستجو)</span>
+        <span class="arch-chip">S3 (تصاویر خودرو)</span>
+        <span class="arch-chip">Prisma ORM</span>
+      </div>
+    </div>
+
+    <div class="arch-layer">
+      <div class="arch-layer-header infra">☁️ لایه Infrastructure</div>
+      <div class="arch-layer-body">
+        <span class="arch-chip">AWS / UAE Region</span>
+        <span class="arch-chip">CloudFront CDN</span>
+        <span class="arch-chip">Docker + K8s</span>
+        <span class="arch-chip">GitHub Actions CI/CD</span>
+        <span class="arch-chip">Sentry (monitoring)</span>
+        <span class="arch-chip">Cloudflare</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 24px">
+      <div class="card-title"><span class="icon">🔄</span> موتور مقایسه قیمت — چگونه کار می‌کند</div>
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-circle">🔍</div>
+          <div class="flow-title">جستجوی کاربر</div>
+          <div class="flow-desc">تاریخ + مکان + نوع ماشین</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-circle">🔌</div>
+          <div class="flow-title">API Aggregator</div>
+          <div class="flow-desc">همزمان به ۵۰+ شرکت درخواست</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-circle">⚡</div>
+          <div class="flow-title">Cache Layer</div>
+          <div class="flow-desc">Redis cache قیمت‌ها (TTL: 15 دقیقه)</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-circle">📊</div>
+          <div class="flow-title">Normalizer</div>
+          <div class="flow-desc">یکسان‌سازی فرمت و مقایسه</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-circle">🎯</div>
+          <div class="flow-title">نمایش نتایج</div>
+          <div class="flow-desc">مرتب‌سازی + فیلتر</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ TECH STACK ══════════════ -->
+  <div id="tab-stack" class="section">
+    <div class="section-header">
+      <h2>🛠️ Tech Stack کامل</h2>
+      <p>انتخاب هر تکنولوژی با دلیل مشخص</p>
+    </div>
+
+    <div class="card-title" style="margin-bottom:14px; font-size:13px; color:var(--text-muted)">FRONTEND</div>
+    <div class="tech-item">
+      <div class="tech-icon">⚛️</div>
+      <div><div class="tech-name">Next.js 14 (App Router)</div><div class="tech-desc">React Framework</div></div>
+      <div class="tech-why">SSR + ISR = SEO عالی</div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon">🎨</div>
+      <div><div class="tech-name">Tailwind CSS + shadcn/ui</div><div class="tech-desc">UI Components</div></div>
+      <div class="tech-why">سرعت توسعه بالا</div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon">🗺️</div>
+      <div><div class="tech-name">Mapbox GL JS</div><div class="tech-desc">نقشه + مکان شرکت‌ها</div></div>
+      <div class="tech-why">بهتر از Google Maps API برای هزینه</div>
+    </div>
+
+    <div class="card-title" style="margin:24px 0 14px; font-size:13px; color:var(--text-muted)">BACKEND</div>
+    <div class="tech-item">
+      <div class="tech-icon">🟢</div>
+      <div><div class="tech-name">NestJS (Node.js)</div><div class="tech-desc">Backend Framework</div></div>
+      <div class="tech-why">TypeScript، Modular، مقیاس‌پذیر</div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon">🐘</div>
+      <div><div class="tech-name">PostgreSQL + Prisma</div><div class="tech-desc">Database اصلی</div></div>
+      <div class="tech-why">داده رابطه‌ای پیچیده، اعتماد بالا</div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon">⚡</div>
+      <div><div class="tech-name">Redis + Bull</div><div class="tech-desc">Cache + Queue</div></div>
+      <div class="tech-why">کش قیمت، صف scraping، session</div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon">🔍</div>
+      <div><div class="tech-name">Elasticsearch</div><div class="tech-desc">جستجوی پیشرفته</div></div>
+      <div class="tech-why">جستجوی سریع روی خودرو + فیلتر</div>
+    </div>
+
+    <div class="card-title" style="margin:24px 0 14px; font-size:13px; color:var(--text-muted)">DATA COLLECTION</div>
+    <div class="tech-item">
+      <div class="tech-icon">🕷️</div>
+      <div><div class="tech-name">Puppeteer + Playwright</div><div class="tech-desc">Web Scraping</div></div>
+      <div class="tech-why">برای شرکت‌هایی که API ندارند</div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon">🔌</div>
+      <div><div class="tech-name">API Integration Layer</div><div class="tech-desc">REST / XML partners</div></div>
+      <div class="tech-why">Hertz, Avis, Budget API موجود است</div>
+    </div>
+
+    <div class="card-title" style="margin:24px 0 14px; font-size:13px; color:var(--text-muted)">INFRA & DEVOPS</div>
+    <div class="tech-item">
+      <div class="tech-icon">☁️</div>
+      <div><div class="tech-name">AWS (Middle East Region)</div><div class="tech-desc">Hosting اصلی</div></div>
+      <div class="tech-why">دیتا داخل UAE = مطابقت با قوانین</div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon">🐳</div>
+      <div><div class="tech-name">Docker + GitHub Actions</div><div class="tech-desc">CI/CD Pipeline</div></div>
+      <div class="tech-why">Deploy خودکار، تست اتوماتیک</div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon">🛡️</div>
+      <div><div class="tech-name">Cloudflare</div><div class="tech-desc">CDN + DDoS Protection</div></div>
+      <div class="tech-why">سرعت بالا + امنیت رایگان</div>
+    </div>
+  </div>
+
+  <!-- ══════════════ DATAFLOW ══════════════ -->
+  <div id="tab-dataflow" class="section">
+    <div class="section-header">
+      <h2>🔄 جریان داده و یکپارچه‌سازی</h2>
+      <p>چگونه داده قیمت از شرکت‌ها جمع‌آوری و نمایش داده می‌شود</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🔌</span> سه روش اتصال به شرکت‌های اجاره</div>
+      <table>
+        <thead>
+          <tr>
+            <th>روش</th>
+            <th>مناسب برای</th>
+            <th>سرعت داده</th>
+            <th>هزینه توسعه</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>📡 API رسمی (REST/XML)</td>
+            <td>Hertz, Avis, Budget, Sixt</td>
+            <td><span class="badge badge-green">Real-time</span></td>
+            <td><span class="badge badge-amber">متوسط</span></td>
+          </tr>
+          <tr>
+            <td>🕷️ Web Scraping (Playwright)</td>
+            <td>شرکت‌های محلی بدون API</td>
+            <td><span class="badge badge-amber">هر ۱۵ دقیقه</span></td>
+            <td><span class="badge badge-red">بالا + نگهداری</span></td>
+          </tr>
+          <tr>
+            <td>📝 Data Entry توسط شرکت</td>
+            <td>شرکت‌های کوچک</td>
+            <td><span class="badge badge-red">دستی / روزانه</span></td>
+            <td><span class="badge badge-green">صفر</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card blue">
+      <div class="card-title"><span class="icon blue">💾</span> ساختار دیتابیس (جداول اصلی)</div>
+      <div class="api-box">
+<span class="api-comment">-- جدول شرکت‌های اجاره</span>
+<span class="api-key">companies</span>: id, name, logo, rating, locations[], api_type, scrape_url, is_active
+
+<span class="api-comment">-- جدول خودروها</span>
+<span class="api-key">vehicles</span>: id, company_id, make, model, category, seats, transmission, ac, images[]
+
+<span class="api-comment">-- جدول قیمت‌ها (به‌روز رسانی مداوم)</span>
+<span class="api-key">prices</span>: id, vehicle_id, date_from, date_to, price_daily, currency, availability, fetched_at
+
+<span class="api-comment">-- جدول رزروها (lead tracking)</span>
+<span class="api-key">bookings</span>: id, session_id, vehicle_id, company_id, redirect_url, status, commission_aed
+
+<span class="api-comment">-- جدول نظرات</span>
+<span class="api-key">reviews</span>: id, company_id, user_session, rating, text, verified, created_at
+      </div>
+    </div>
+
+    <div class="card green">
+      <div class="card-title"><span class="icon green">⚡</span> استراتژی Cache</div>
+      <table>
+        <thead>
+          <tr>
+            <th>نوع داده</th>
+            <th>مکان Cache</th>
+            <th>TTL</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>قیمت‌های زنده</td><td>Redis</td><td>۱۵ دقیقه</td></tr>
+          <tr><td>لیست شرکت‌ها</td><td>Redis + CDN</td><td>۱ ساعت</td></tr>
+          <tr><td>تصاویر خودرو</td><td>S3 + CloudFront</td><td>۱ ماه</td></tr>
+          <tr><td>صفحات محتوایی (SEO)</td><td>Next.js ISR</td><td>۲۴ ساعت</td></tr>
+          <tr><td>نتایج جستجو</td><td>Redis (per query hash)</td><td>۱۰ دقیقه</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══════════════ ROADMAP ══════════════ -->
+  <div id="tab-roadmap" class="section">
+    <div class="section-header">
+      <h2>🗺️ Roadmap اجرایی</h2>
+      <p>مراحل اجرا از صفر تا درآمد</p>
+    </div>
+
+    <div class="phase">
+      <div class="phase-label amber">Phase 1 — ماه ۱ تا ۳</div>
+      <h3>🏗️ MVP ساخت و اولین شرکت‌ها</h3>
+      <p>راه‌اندازی DB، Backend API، Frontend جستجو، اتصال ۱۰-۲۰ شرکت (ترکیب API + manual data)، صفحه نتایج مقایسه، ردیابی کلیک و redirect به سایت شرکت</p>
+      <ul class="check-list" style="margin-top:10px">
+        <li>جمع‌آوری داده از ۲۰ شرکت اول دبی</li>
+        <li>صفحه جستجو با فیلتر تاریخ + مکان + نوع خودرو</li>
+        <li>صفحه مقایسه با نمایش قیمت‌ها</li>
+        <li>Redirect tracking (برای CPA)</li>
+        <li>داشبورد ساده برای ادمین</li>
+      </ul>
+    </div>
+
+    <div class="phase phase2">
+      <div class="phase-label blue">Phase 2 — ماه ۴ تا ۶</div>
+      <h3>📈 رشد و SEO</h3>
+      <p>اضافه کردن ۵۰+ شرکت، تولید محتوای SEO (صفحات "best car rental Dubai", "cheap SUV rental", etc.)، سیستم نظردهی، ورژن موبایل PWA</p>
+      <ul class="check-list" style="margin-top:10px">
+        <li>صفحات فرود برای هر نوع خودرو × هر منطقه دبی</li>
+        <li>سیستم review و رتبه‌بندی شرکت‌ها</li>
+        <li>نقشه مکان‌های تحویل خودرو</li>
+        <li>اتصال Google Analytics + Hotjar</li>
+      </ul>
+    </div>
+
+    <div class="phase phase3">
+      <div class="phase-label green">Phase 3 — ماه ۷+</div>
+      <h3>💰 رزرو مستقیم + B2B</h3>
+      <p>رزرو مستقیم از پلتفرم (نه redirect)، داشبورد شرکت‌ها، قابلیت Featured Listing، اتصال سایر امارات (ابوظبی، شارجه)</p>
+      <ul class="check-list" style="margin-top:10px">
+        <li>Payment gateway (Stripe یا Network International)</li>
+        <li>پنل مدیریت برای شرکت‌های اجاره</li>
+        <li>API برای شرکت‌های سفری و هتل‌ها</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══════════════ RISKS ══════════════ -->
+  <div id="tab-risks" class="section">
+    <div class="section-header">
+      <h2>⚠️ ریسک‌ها و راه‌حل‌ها</h2>
+      <p>شناخت ریسک‌ها نصف مسیر موفقیت است</p>
+    </div>
+
+    <div class="card red">
+      <div class="card-title"><span class="icon red">⚠️</span> ریسک‌های اصلی و mitigation</div>
+
+      <div class="risk-row">
+        <span class="risk-level badge badge-red">بالا</span>
+        <div>
+          <div class="risk-name">داده قیمت قدیمی یا اشتباه</div>
+          <div class="risk-mitigation">✅ Timestamp واضح + هشدار "قیمت ممکن است تغییر کرده" + refresh خودکار هر ۱۵ دقیقه</div>
+        </div>
+      </div>
+
+      <div class="risk-row">
+        <span class="risk-level badge badge-red">بالا</span>
+        <div>
+          <div class="risk-name">شرکت‌ها را متقاعد کردن به پرداخت کمیسیون</div>
+          <div class="risk-mitigation">✅ ۳ ماه رایگان + نمایش کلیک‌های واقعی در داشبورد + مدل بدون ریسک برای آن‌ها</div>
+        </div>
+      </div>
+
+      <div class="risk-row">
+        <span class="risk-level badge badge-amber">متوسط</span>
+        <div>
+          <div class="risk-name">Scraping block توسط سایت‌ها</div>
+          <div class="risk-mitigation">✅ Rotating proxy + User-Agent rotation + Delay + ترجیح همکاری رسمی API به جای scraping</div>
+        </div>
+      </div>
+
+      <div class="risk-row">
+        <span class="risk-level badge badge-amber">متوسط</span>
+        <div>
+          <div class="risk-name">ورود رقبای بزرگ (Kayak توسعه بازار دبی)</div>
+          <div class="risk-mitigation">✅ محلی‌بودن، زبان‌های منطقه (فارسی/عربی)، و شرکت‌های کوچک دبی مزیت رقابتی پایدار</div>
+        </div>
+      </div>
+
+      <div class="risk-row">
+        <span class="risk-level badge badge-blue">پایین</span>
+        <div>
+          <div class="risk-name">مسائل قانونی / لایسنس در دبی</div>
+          <div class="risk-mitigation">✅ پلتفرم مقایسه نیاز به لایسنس اجاره ندارد؛ یک LLC در Free Zone دبی کافیست (DMCC یا IFZA)</div>
+        </div>
+      </div>
+
+      <div class="risk-row">
+        <span class="risk-level badge badge-blue">پایین</span>
+        <div>
+          <div class="risk-name">نرخ تبدیل پایین (کاربر مستقیم به سایت شرکت برود)</div>
+          <div class="risk-mitigation">✅ ارزش افزوده واقعی (مقایسه همزمان ۵۰ شرکت) + نظرات + فیلترهای هوشمند</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">📋</span> Checklist قبل از لانچ</div>
+      <div class="grid-2">
+        <div>
+          <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:10px; text-transform:uppercase; letter-spacing:1px">فنی</div>
+          <ul class="check-list">
+            <li>HTTPS + SSL</li>
+            <li>Mobile-first responsive</li>
+            <li>صفحات بارگذاری زیر ۲ ثانیه (Core Web Vitals)</li>
+            <li>Error tracking با Sentry</li>
+            <li>Backup خودکار DB</li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:10px; text-transform:uppercase; letter-spacing:1px">تجاری</div>
+          <ul class="check-list">
+            <li>LLC ثبت شده در دبی</li>
+            <li>قرارداد با حداقل ۱۰ شرکت</li>
+            <li>Privacy Policy + Terms</li>
+            <li>Google Analytics فعال</li>
+            <li>حداقل ۵۰۰ خودرو در دیتابیس</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+</script>
+</body>
+</html>
